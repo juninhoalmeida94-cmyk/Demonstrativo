@@ -1,30 +1,22 @@
 import whatsappIcon from "@/assets/icons/whatsapp.png";
 import instagramIcon from "@/assets/icons/instagram.png";
 
+// Toda mídia demonstrativa pode ser substituída aqui sem alterar componentes.
 export const images = {
   hero: {
-    main: "",
-    about: "",
+    video: "/videos/clinica-vitoria-helen.mp4",
+    poster: "/images/og-vitoria-helen.png",
   },
-
-  gallery: {
-    portrait1: "",
-    portrait2: "",
-    portraitLight: "",
-    profile: "",
-    result1: "",
+  about: {
+    // Substituir por foto oficial e autorizada da Vitória.
+    professional: "/images/profissional-placeholder.jpg",
   },
-
-  logo: "",
-
-  videos: {
-    result1: "",
-    result2: "",
-    result3: "",
+  treatments: {
+    facial: "/images/tratamento-facial.jpg",
+    corporal: "/images/tratamento-corporal.jpg",
   },
-
-  icons: {
-    whatsapp: whatsappIcon,
-    instagram: instagramIcon,
-  },
+  clinic: [],
+  results: [] as string[], // Inserir apenas antes/depois reais e autorizados.
+  social: "/images/og-vitoria-helen.png",
+  icons: { whatsapp: whatsappIcon, instagram: instagramIcon },
 } as const;

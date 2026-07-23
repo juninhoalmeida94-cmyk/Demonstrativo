@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: seo.title },
       { name: "description", content: seo.description },
       { name: "author", content: company.name },
-      { name: "theme-color", content: theme.colors.warmWhite },
+      { name: "theme-color", content: theme.colors.background },
       { property: "og:title", content: seo.openGraph.title },
       { name: "twitter:title", content: seo.openGraph.title },
       { property: "og:description", content: seo.openGraph.description },

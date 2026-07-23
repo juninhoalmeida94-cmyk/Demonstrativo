@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { theme } from "@/config/theme";
 
 const TRANSITION_TARGETS = ["sobre", "qualifications", "services", "testimonials", "final-cta"];
 const TRANSITION_MOTIFS = ["face", "ear", "particles", "face", "ear"] as const;
@@ -123,240 +124,246 @@ export function SectionTransitionCanvas() {
     };
     reducedMotion.addEventListener("change", handleReducedMotion);
 
-    void import("three").then((THREE) => {
-      if (disposed) return;
+    void import("three")
+      .then((THREE) => {
+        if (disposed) return;
 
-      let renderer: InstanceType<typeof THREE.WebGLRenderer>;
-      try {
-        renderer = new THREE.WebGLRenderer({
-          canvas,
-          alpha: true,
-          antialias: true,
-          powerPreference: "low-power",
-        });
-      } catch {
-        setFallback(true);
-        return;
-      }
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -1, 1);
-      const lineGeometry = new THREE.BufferGeometry();
-      const particleGeometry = new THREE.BufferGeometry();
-      const linePositions = new Float32Array(POINT_COUNT * 3);
-      const particlePositions = new Float32Array(MAX_PARTICLES * 3);
-      const linePositionAttribute = new THREE.BufferAttribute(linePositions, 3);
-      const particlePositionAttribute = new THREE.BufferAttribute(particlePositions, 3);
-      lineGeometry.setAttribute("position", linePositionAttribute);
-      particleGeometry.setAttribute("position", particlePositionAttribute);
-      const gold = getComputedStyle(document.documentElement).getPropertyValue("--gold").trim() || "#f0bf4c";
-      const lineMaterial = new THREE.LineBasicMaterial({
-        color: gold,
-        transparent: true,
-        opacity: 0,
-        linewidth: 1.38,
-        depthTest: false,
-        depthWrite: false,
-      });
-      const lineAccentMaterial = new THREE.LineBasicMaterial({
-        color: gold,
-        transparent: true,
-        opacity: 0,
-        linewidth: 1.38,
-        depthTest: false,
-        depthWrite: false,
-      });
-      const particleMaterial = new THREE.PointsMaterial({
-        color: gold,
-        transparent: true,
-        opacity: 0,
-        size: 2.1,
-        sizeAttenuation: false,
-        depthTest: false,
-        depthWrite: false,
-      });
-      const line = new THREE.Line(lineGeometry, lineMaterial);
-      const lineAccent = new THREE.Line(lineGeometry, lineAccentMaterial);
-      const particles = new THREE.Points(particleGeometry, particleMaterial);
-      scene.add(line, lineAccent, particles);
-
-      let aspect = 1;
-      let mobile = false;
-      let particleCount = MAX_PARTICLES;
-
-      const updateAnchors = () => {
-        anchors = TRANSITION_TARGETS.map((id) => {
-          const element = document.getElementById(id);
-          return element ? element.getBoundingClientRect().top + window.scrollY : 0;
-        }).filter((value) => value > 0);
-      };
-
-      const updateScroll = () => {
-        if (!anchors.length) return;
-        const focus = window.scrollY + window.innerHeight * 0.58;
-        const lead = window.innerHeight * 0.82;
-        const trail = window.innerHeight * 0.53;
-        const activeIndex = anchors.findIndex((anchor) => focus >= anchor - lead && focus <= anchor + trail);
-
-        if (activeIndex === -1) {
-          sequenceActive = 0;
+        let renderer: InstanceType<typeof THREE.WebGLRenderer>;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas,
+            alpha: true,
+            antialias: true,
+            powerPreference: "low-power",
+          });
+        } catch {
+          setFallback(true);
           return;
         }
 
-        const activeAnchor = anchors[activeIndex];
-        sequencePhase = clamp((focus - (activeAnchor - lead)) / (lead + trail));
-        sequenceCenterY = 1 - ((activeAnchor - window.scrollY) / window.innerHeight) * 2;
-        if (activeTransition !== activeIndex) {
-          activeTransition = activeIndex;
-          renderedPhase = sequencePhase;
-          renderedActive = 0;
-          renderedCenterY = sequenceCenterY;
-        }
-        sequenceActive = 1;
-      };
+        const scene = new THREE.Scene();
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -1, 1);
+        const lineGeometry = new THREE.BufferGeometry();
+        const particleGeometry = new THREE.BufferGeometry();
+        const linePositions = new Float32Array(POINT_COUNT * 3);
+        const particlePositions = new Float32Array(MAX_PARTICLES * 3);
+        const linePositionAttribute = new THREE.BufferAttribute(linePositions, 3);
+        const particlePositionAttribute = new THREE.BufferAttribute(particlePositions, 3);
+        lineGeometry.setAttribute("position", linePositionAttribute);
+        particleGeometry.setAttribute("position", particlePositionAttribute);
+        const gold =
+          getComputedStyle(document.documentElement).getPropertyValue("--gold").trim() ||
+          theme.colors.gold;
+        const lineMaterial = new THREE.LineBasicMaterial({
+          color: gold,
+          transparent: true,
+          opacity: 0,
+          linewidth: 1.38,
+          depthTest: false,
+          depthWrite: false,
+        });
+        const lineAccentMaterial = new THREE.LineBasicMaterial({
+          color: gold,
+          transparent: true,
+          opacity: 0,
+          linewidth: 1.38,
+          depthTest: false,
+          depthWrite: false,
+        });
+        const particleMaterial = new THREE.PointsMaterial({
+          color: gold,
+          transparent: true,
+          opacity: 0,
+          size: 2.1,
+          sizeAttenuation: false,
+          depthTest: false,
+          depthWrite: false,
+        });
+        const line = new THREE.Line(lineGeometry, lineMaterial);
+        const lineAccent = new THREE.Line(lineGeometry, lineAccentMaterial);
+        const particles = new THREE.Points(particleGeometry, particleMaterial);
+        scene.add(line, lineAccent, particles);
 
-      const resize = () => {
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        mobile = width < 720;
-        particleCount = mobile ? 5 : MAX_PARTICLES;
-        aspect = width / Math.max(height, 1);
-        camera.left = -aspect;
-        camera.right = aspect;
-        camera.top = 1;
-        camera.bottom = -1;
-        camera.updateProjectionMatrix();
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.5));
-        renderer.setSize(width, height, false);
-        lineAccent.position.x = 0.76 / Math.max(height, 1);
-        updateAnchors();
-        updateScroll();
-      };
+        let aspect = 1;
+        let mobile = false;
+        let particleCount = MAX_PARTICLES;
 
-      const render = (time: number) => {
-        if (!visible || disposed) return;
-        renderedPhase += (sequencePhase - renderedPhase) * 0.04;
-        renderedActive += (sequenceActive - renderedActive) * 0.035;
-        renderedCenterY += (sequenceCenterY - renderedCenterY) * 0.06;
+        const updateAnchors = () => {
+          anchors = TRANSITION_TARGETS.map((id) => {
+            const element = document.getElementById(id);
+            return element ? element.getBoundingClientRect().top + window.scrollY : 0;
+          }).filter((value) => value > 0);
+        };
 
-        const phase = clamp(renderedPhase);
-        const motif = TRANSITION_MOTIFS[activeTransition] ?? "face";
-        const motifShape = motif === "face" ? 0 : motif === "ear" ? 1 : 2;
-        let fromShape = 2;
-        let toShape = 2;
-        let mix = 0;
-        let lineStage = 0;
-        let drawStart = 0;
-        let drawCount = POINT_COUNT;
+        const updateScroll = () => {
+          if (!anchors.length) return;
+          const focus = window.scrollY + window.innerHeight * 0.58;
+          const lead = window.innerHeight * 0.82;
+          const trail = window.innerHeight * 0.53;
+          const activeIndex = anchors.findIndex(
+            (anchor) => focus >= anchor - lead && focus <= anchor + trail,
+          );
 
-        if (phase < 0.16) {
-          lineStage = smoothstep(phase / 0.16);
-          drawCount = Math.max(2, Math.round(POINT_COUNT * smoothstep(phase / 0.16)));
-        } else if (phase < 0.56) {
-          toShape = motifShape;
-          mix = smoothstep((phase - 0.16) / 0.4);
-          lineStage = 1;
-        } else if (phase < 0.7) {
-          fromShape = motifShape;
-          toShape = motifShape;
-          lineStage = 1;
-        } else if (phase < 0.9) {
-          fromShape = motifShape;
-          toShape = motifShape;
-          lineStage = 1 - smoothstep((phase - 0.7) / 0.2);
-          drawStart = Math.round(POINT_COUNT * smoothstep((phase - 0.7) / 0.2) * 0.88);
-          drawCount = Math.max(2, POINT_COUNT - drawStart);
-        } else {
-          fromShape = motifShape;
-          toShape = motifShape;
-          lineStage = 0;
-        }
+          if (activeIndex === -1) {
+            sequenceActive = 0;
+            return;
+          }
 
-        lineGeometry.setDrawRange(drawStart, drawCount);
+          const activeAnchor = anchors[activeIndex];
+          sequencePhase = clamp((focus - (activeAnchor - lead)) / (lead + trail));
+          sequenceCenterY = 1 - ((activeAnchor - window.scrollY) / window.innerHeight) * 2;
+          if (activeTransition !== activeIndex) {
+            activeTransition = activeIndex;
+            renderedPhase = sequencePhase;
+            renderedActive = 0;
+            renderedCenterY = sequenceCenterY;
+          }
+          sequenceActive = 1;
+        };
 
-        const particleStage = motif === "particles"
-          ? smoothstep(clamp((phase - 0.42) / 0.16)) *
-            (1 - smoothstep(clamp((phase - 0.78) / 0.16)))
-          : 0;
-        const drift = Math.sin(time * 0.00018) * (mobile ? 0.006 : 0.012);
-        const scrollTravel = (0.5 - phase) * (mobile ? 0.018 : 0.028);
-        const dissolveSpread = particleStage * (mobile ? 0.035 : 0.065);
-        const horizontalJourney = -0.14 - smoothstep(phase) * 1.28;
-        const verticalScale = mobile ? 0.17 : 0.22;
+        const resize = () => {
+          const width = window.innerWidth;
+          const height = window.innerHeight;
+          mobile = width < 720;
+          particleCount = mobile ? 5 : MAX_PARTICLES;
+          aspect = width / Math.max(height, 1);
+          camera.left = -aspect;
+          camera.right = aspect;
+          camera.top = 1;
+          camera.bottom = -1;
+          camera.updateProjectionMatrix();
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.5));
+          renderer.setSize(width, height, false);
+          lineAccent.position.x = 0.76 / Math.max(height, 1);
+          updateAnchors();
+          updateScroll();
+        };
 
-        for (let index = 0; index < POINT_COUNT; index += 1) {
-          const t = index / (POINT_COUNT - 1);
-          const from = shapePoint(fromShape, t);
-          const to = shapePoint(toShape, t);
-          const x = (from.x + (to.x - from.x) * mix + horizontalJourney) * aspect + drift;
-          const handDrawn =
-            Math.sin(t * Math.PI * 13 + activeTransition * 1.7) * 0.0018 +
-            Math.sin(t * Math.PI * 29 + activeTransition) * 0.0007;
-          const y =
-            from.y +
-            (to.y - from.y) * mix;
-          const positionedY =
-            renderedCenterY +
-            y * verticalScale +
-            scrollTravel +
-            Math.sin(t * Math.PI * 4 + time * 0.00008) * 0.0025;
-          linePositions[index * 3] = x + handDrawn;
-          linePositions[index * 3 + 1] = positionedY;
-        }
-        linePositionAttribute.needsUpdate = true;
+        const render = (time: number) => {
+          if (!visible || disposed) return;
+          renderedPhase += (sequencePhase - renderedPhase) * 0.04;
+          renderedActive += (sequenceActive - renderedActive) * 0.035;
+          renderedCenterY += (sequenceCenterY - renderedCenterY) * 0.06;
 
-        for (let index = 0; index < particleCount; index += 1) {
-          const pointIndex = Math.round(((index + 0.65) / particleCount) * (POINT_COUNT - 1)) * 3;
-          particlePositions[index * 3] =
-            linePositions[pointIndex] + Math.sin(index * 2.7 + time * 0.00025) * dissolveSpread;
-          particlePositions[index * 3 + 1] =
-            linePositions[pointIndex + 1] + Math.cos(index * 1.9 + time * 0.0002) * dissolveSpread * 0.72;
-        }
-        particlePositionAttribute.needsUpdate = true;
-        particleGeometry.setDrawRange(0, particleCount);
+          const phase = clamp(renderedPhase);
+          const motif = TRANSITION_MOTIFS[activeTransition] ?? "face";
+          const motifShape = motif === "face" ? 0 : motif === "ear" ? 1 : 2;
+          let fromShape = 2;
+          let toShape = 2;
+          let mix = 0;
+          let lineStage = 0;
+          let drawStart = 0;
+          let drawCount = POINT_COUNT;
 
-        const delayedPresence = smoothstep((time - experienceStartedAt - 1800) / 1600);
-        const opacity = renderedActive * delayedPresence * (mobile ? 0.1 : 0.17);
-        lineMaterial.opacity = opacity * lineStage;
-        lineAccentMaterial.opacity = opacity * lineStage * 0.38;
-        particleMaterial.opacity = opacity * particleStage * 0.75;
-        renderer.render(scene, camera);
+          if (phase < 0.16) {
+            lineStage = smoothstep(phase / 0.16);
+            drawCount = Math.max(2, Math.round(POINT_COUNT * smoothstep(phase / 0.16)));
+          } else if (phase < 0.56) {
+            toShape = motifShape;
+            mix = smoothstep((phase - 0.16) / 0.4);
+            lineStage = 1;
+          } else if (phase < 0.7) {
+            fromShape = motifShape;
+            toShape = motifShape;
+            lineStage = 1;
+          } else if (phase < 0.9) {
+            fromShape = motifShape;
+            toShape = motifShape;
+            lineStage = 1 - smoothstep((phase - 0.7) / 0.2);
+            drawStart = Math.round(POINT_COUNT * smoothstep((phase - 0.7) / 0.2) * 0.88);
+            drawCount = Math.max(2, POINT_COUNT - drawStart);
+          } else {
+            fromShape = motifShape;
+            toShape = motifShape;
+            lineStage = 0;
+          }
+
+          lineGeometry.setDrawRange(drawStart, drawCount);
+
+          const particleStage =
+            motif === "particles"
+              ? smoothstep(clamp((phase - 0.42) / 0.16)) *
+                (1 - smoothstep(clamp((phase - 0.78) / 0.16)))
+              : 0;
+          const drift = Math.sin(time * 0.00018) * (mobile ? 0.006 : 0.012);
+          const scrollTravel = (0.5 - phase) * (mobile ? 0.018 : 0.028);
+          const dissolveSpread = particleStage * (mobile ? 0.035 : 0.065);
+          const horizontalJourney = -0.14 - smoothstep(phase) * 1.28;
+          const verticalScale = mobile ? 0.17 : 0.22;
+
+          for (let index = 0; index < POINT_COUNT; index += 1) {
+            const t = index / (POINT_COUNT - 1);
+            const from = shapePoint(fromShape, t);
+            const to = shapePoint(toShape, t);
+            const x = (from.x + (to.x - from.x) * mix + horizontalJourney) * aspect + drift;
+            const handDrawn =
+              Math.sin(t * Math.PI * 13 + activeTransition * 1.7) * 0.0018 +
+              Math.sin(t * Math.PI * 29 + activeTransition) * 0.0007;
+            const y = from.y + (to.y - from.y) * mix;
+            const positionedY =
+              renderedCenterY +
+              y * verticalScale +
+              scrollTravel +
+              Math.sin(t * Math.PI * 4 + time * 0.00008) * 0.0025;
+            linePositions[index * 3] = x + handDrawn;
+            linePositions[index * 3 + 1] = positionedY;
+          }
+          linePositionAttribute.needsUpdate = true;
+
+          for (let index = 0; index < particleCount; index += 1) {
+            const pointIndex = Math.round(((index + 0.65) / particleCount) * (POINT_COUNT - 1)) * 3;
+            particlePositions[index * 3] =
+              linePositions[pointIndex] + Math.sin(index * 2.7 + time * 0.00025) * dissolveSpread;
+            particlePositions[index * 3 + 1] =
+              linePositions[pointIndex + 1] +
+              Math.cos(index * 1.9 + time * 0.0002) * dissolveSpread * 0.72;
+          }
+          particlePositionAttribute.needsUpdate = true;
+          particleGeometry.setDrawRange(0, particleCount);
+
+          const delayedPresence = smoothstep((time - experienceStartedAt - 1800) / 1600);
+          const opacity = renderedActive * delayedPresence * (mobile ? 0.1 : 0.17);
+          lineMaterial.opacity = opacity * lineStage;
+          lineAccentMaterial.opacity = opacity * lineStage * 0.38;
+          particleMaterial.opacity = opacity * particleStage * 0.75;
+          renderer.render(scene, camera);
+          animationFrame = window.requestAnimationFrame(render);
+        };
+
+        const handleVisibility = () => {
+          visible = !document.hidden;
+          if (visible && !animationFrame) animationFrame = window.requestAnimationFrame(render);
+          if (!visible && animationFrame) {
+            window.cancelAnimationFrame(animationFrame);
+            animationFrame = 0;
+          }
+        };
+
+        const handleResize = () => resize();
+        const handleScroll = () => updateScroll();
+        window.addEventListener("resize", handleResize, { passive: true });
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        document.addEventListener("visibilitychange", handleVisibility);
+        resize();
         animationFrame = window.requestAnimationFrame(render);
-      };
 
-      const handleVisibility = () => {
-        visible = !document.hidden;
-        if (visible && !animationFrame) animationFrame = window.requestAnimationFrame(render);
-        if (!visible && animationFrame) {
+        cleanupThree = () => {
           window.cancelAnimationFrame(animationFrame);
-          animationFrame = 0;
-        }
-      };
-
-      const handleResize = () => resize();
-      const handleScroll = () => updateScroll();
-      window.addEventListener("resize", handleResize, { passive: true });
-      window.addEventListener("scroll", handleScroll, { passive: true });
-      document.addEventListener("visibilitychange", handleVisibility);
-      resize();
-      animationFrame = window.requestAnimationFrame(render);
-
-      cleanupThree = () => {
-        window.cancelAnimationFrame(animationFrame);
-        window.removeEventListener("resize", handleResize);
-        window.removeEventListener("scroll", handleScroll);
-        document.removeEventListener("visibilitychange", handleVisibility);
-        lineGeometry.dispose();
-        particleGeometry.dispose();
-        lineMaterial.dispose();
-        lineAccentMaterial.dispose();
-        particleMaterial.dispose();
-        renderer.dispose();
-        renderer.forceContextLoss();
-      };
-    }).catch(() => {
-      if (!disposed) setFallback(true);
-    });
+          window.removeEventListener("resize", handleResize);
+          window.removeEventListener("scroll", handleScroll);
+          document.removeEventListener("visibilitychange", handleVisibility);
+          lineGeometry.dispose();
+          particleGeometry.dispose();
+          lineMaterial.dispose();
+          lineAccentMaterial.dispose();
+          particleMaterial.dispose();
+          renderer.dispose();
+          renderer.forceContextLoss();
+        };
+      })
+      .catch(() => {
+        if (!disposed) setFallback(true);
+      });
 
     return () => {
       disposed = true;
