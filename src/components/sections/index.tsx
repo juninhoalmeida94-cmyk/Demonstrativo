@@ -9,15 +9,15 @@ export function About({ children }: PropsWithChildren) {
 }
 
 export function Services({ children }: PropsWithChildren) {
-  return <section id="procedimentos">{children}</section>;
+  return <section id="services">{children}</section>;
 }
 
 export function Gallery({ children }: PropsWithChildren) {
-  return <section id="resultados">{children}</section>;
+  return <section id="gallery">{children}</section>;
 }
 
 export function Testimonials({ children }: PropsWithChildren) {
-  return <section id="depoimentos">{children}</section>;
+  return <section id="testimonials">{children}</section>;
 }
 
 export function FAQ({ children }: PropsWithChildren) {

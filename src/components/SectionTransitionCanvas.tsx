@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-const TRANSITION_TARGETS = ["sobre", "formacao", "procedimentos", "depoimentos", "final-cta"];
+const TRANSITION_TARGETS = ["sobre", "qualifications", "services", "testimonials", "final-cta"];
 const TRANSITION_MOTIFS = ["face", "ear", "particles", "face", "ear"] as const;
 const POINT_COUNT = 84;
 const MAX_PARTICLES = 10;

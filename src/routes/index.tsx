@@ -99,9 +99,9 @@ const IG_URL = company.contact.instagramUrl;
 const WA = `https://wa.me/${company.contact.whatsappNumber}`;
 const waLink = whatsappUrl;
 
-const facial = company.services.categories.principal.items;
-const pele = company.services.categories.complementary.items;
-const corporal = company.services.categories.additional.items;
+const primaryServices = company.services.categories.principal.items;
+const complementaryServices = company.services.categories.complementary.items;
+const additionalServices = company.services.categories.additional.items;
 
 function ServiceList({ items }: { items: ReadonlyArray<readonly [string, string]> }) {
   return (
@@ -110,7 +110,7 @@ function ServiceList({ items }: { items: ReadonlyArray<readonly [string, string]
         <div className="proc-item" key={name}>
           <span className="proc-name">{name}</span>
           <span className="proc-desc">{desc}</span>
-          <a className="proc-book" href={waLink(`Olá, gostaria de agendar uma avaliação para ${name}.`)}>Agendar</a>
+          <a className="proc-book" href={waLink(company.messages.service)}>{company.services.itemAction}</a>
         </div>
       ))}
     </div>
@@ -121,7 +121,7 @@ function CompanyTemplate() {
   const [curtainHide, setCurtainHide] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [tab, setTab] = useState<"facial" | "pele" | "corporal">("facial");
+  const [tab, setTab] = useState<"primary" | "complementary" | "additional">("primary");
   const [resultSlide, setResultSlide] = useState(0);
 
   useEffect(() => {
@@ -142,8 +142,8 @@ function CompanyTemplate() {
     );
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-    const earWrap = document.getElementById("earWrap");
-    if (earWrap) {
+    const featureWrap = document.getElementById("featureWrap");
+    if (featureWrap) {
       const earIo = new IntersectionObserver(
         (entries) => {
           entries.forEach((e) => {
@@ -155,7 +155,7 @@ function CompanyTemplate() {
         },
         { threshold: 0.35 }
       );
-      earIo.observe(earWrap);
+      earIo.observe(featureWrap);
     }
 
     return () => {
@@ -166,7 +166,7 @@ function CompanyTemplate() {
   }, []);
 
   useEffect(() => {
-    document.querySelectorAll<HTMLVideoElement>("#resultados video").forEach((video) => {
+    document.querySelectorAll<HTMLVideoElement>("#gallery video").forEach((video) => {
       const isActive = video.closest(".result-slide")?.classList.contains("active");
       if (isActive) {
         void video.play().catch(() => undefined);
@@ -198,15 +198,12 @@ function CompanyTemplate() {
             <img src={images.logo} alt={company.name} className="logo-mark" />
           </a>
           <ul className={"nav-links" + (menuOpen ? " open" : "")}>
-            <li><a href="#hero" onClick={closeMenu}>Início</a></li>
-            <li><a href="#sobre" onClick={closeMenu}>Sobre</a></li>
-            <li><a href="#earshutt" onClick={closeMenu}>Otomodelação</a></li>
-            <li><a href="#procedimentos" onClick={closeMenu}>Procedimentos</a></li>
-            <li><a href="#resultados" onClick={closeMenu}>Resultados</a></li>
-            <li><a href="#contato" onClick={closeMenu}>Contato</a></li>
+            {company.navigation.items.map(([label, href]) => (
+              <li key={href}><a href={href} onClick={closeMenu}>{label}</a></li>
+            ))}
           </ul>
-          <a href={waLink("Olá, gostaria de agendar uma avaliação.")} className="nav-cta">Agendar</a>
-          <button className={"burger" + (menuOpen ? " open" : "")} aria-label="Menu" onClick={() => setMenuOpen(!menuOpen)}>
+          <a href={waLink(company.messages.schedule)} className="nav-cta">{company.navigation.action}</a>
+          <button className={"burger" + (menuOpen ? " open" : "")} aria-label={company.accessibility.menu} onClick={() => setMenuOpen(!menuOpen)}>
             <span></span><span></span><span></span>
           </button>
         </nav>
@@ -226,7 +223,7 @@ function CompanyTemplate() {
             </p>
             <div className="hero-actions reveal delay-3">
               <a href={waLink(company.messages.schedule)} className="btn btn-solid gold">{company.hero.primaryAction}</a>
-              <a href="#procedimentos" className="btn btn-outline">{company.hero.secondaryAction}</a>
+              <a href="#services" className="btn btn-outline">{company.hero.secondaryAction}</a>
             </div>
           </div>
           <div className="hero-photo reveal delay-2">
@@ -236,31 +233,24 @@ function CompanyTemplate() {
         </div>
         <div className="scroll-cue">
           <span className="scroll-line"></span>
-          Role
+          {company.hero.scrollLabel}
         </div>
       </Hero>
 
-      <a id="wa-fixed" href={waLink("Olá, gostaria de agendar uma consulta.")} aria-label="Agendar consulta pelo WhatsApp">
+      <a id="wa-fixed" href={waLink(company.messages.schedule)} aria-label={company.accessibility.whatsapp}>
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.52 0-10 4.48-10 10 0 1.77.46 3.45 1.27 4.9L2 22l5.25-1.38a9.94 9.94 0 0 0 4.79 1.22h.01c5.52 0 10-4.48 10-10s-4.48-9.84-10.01-9.84zm5.83 14.24c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.28-.12.56.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.61-.07.17-.19.71-.83.9-1.11.19-.28.38-.23.63-.14.26.09 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.66-.17 1.34z" /></svg>
-        Agendar consulta
+        {company.hero.floatingAction}
       </a>
 
       {/* Authority */}
       <section id="autoridade">
         <div className="wrap">
           <div className="section-head reveal">
-            <span className="eyebrow">Excelência técnica</span>
-            <h2>Excelência, técnica e naturalidade em cada detalhe</h2>
+            <span className="eyebrow">{company.authority.eyebrow}</span>
+            <h2>{company.authority.title}</h2>
           </div>
           <div className="authority-grid reveal">
-            {[
-              ["I", "Enf.ª especialista", "Especialização reconhecida em Harmonização Facial."],
-              ["II", "Biomédica especialista", "Formação sólida e atualização contínua em harmonização."],
-              ["III", "Referência em Otomodelação Earshutt", "Técnica exclusiva com resultados consistentes e naturais."],
-              ["IV", "Atendimento personalizado", "Cada plano de tratamento é único, como cada paciente."],
-              ["V", "Facial e corporal", "Portfólio completo de procedimentos estéticos avançados."],
-              ["VI", company.locationLabel, "Empresa de fácil acesso, estrutura acolhedora e discreta."],
-            ].map(([n, h, p]) => (
+            {company.authority.items.map(([n, h, p]) => (
               <div className="authority-card" key={n}>
                 <span className="num">{n}</span>
                 <h3>{h}</h3>
@@ -278,91 +268,82 @@ function CompanyTemplate() {
             <img src={images.hero.about} alt={company.hero.photoAlt} loading="lazy" />
           </div>
           <div className="about-text reveal delay-1">
-            <span className="eyebrow">Sobre</span>
+            <span className="eyebrow">{company.about.eyebrow}</span>
             <h2>{company.about.title}</h2>
             {company.about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             <ul className="about-credentials">
-              <li>Especialista em Harmonização Facial</li>
-              <li>Referência em Otomodelação Earshutt</li>
-              <li>Atendimento individualizado e humanizado</li>
-              <li>Procedimentos faciais e corporais avançados</li>
+              {company.about.credentials.map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}
             </ul>
-            <a href={waLink("Olá, gostaria de falar com a clínica.")} className="btn btn-outline on-light">Falar com a clínica</a>
+            <a href={waLink(company.messages.contact)} className="btn btn-outline on-light">{company.about.action}</a>
           </div>
         </div>
       </About>
 
-      {/* Formação e Especializações */}
-      <section id="formacao">
+      <section id="qualifications">
         <div className="wrap qualification-grid">
           <div className="qualification-heading reveal">
-            <span className="eyebrow">Formação e experiência</span>
-            <h2>Conhecimento construído para cuidar de cada detalhe</h2>
-            <p>Uma trajetória multidisciplinar, marcada pela atualização constante e pelo compromisso com procedimentos seguros, personalizados e naturais.</p>
+            <span className="eyebrow">{company.qualifications.eyebrow}</span>
+            <h2>{company.qualifications.title}</h2>
+            <p>{company.qualifications.description}</p>
           </div>
           <div className="qualification-cards reveal delay-1">
-            {[
-              { icon: GraduationCap, title: "Enfermagem — UNIMAR", text: "Base sólida no cuidado, segurança e acompanhamento de cada paciente." },
-              { icon: Award, title: "Biomedicina — UNINGÁ", text: "Formação direcionada à estética avançada e aos tratamentos individualizados." },
-              { icon: BookOpen, title: "Podiatria Clínica — Anhembi Morumbi", text: "Conhecimento ampliado sobre saúde, atendimento clínico e cuidado integral." },
-              { icon: Sparkles, title: "Residências em Harmonização Facial e Corporal", text: "Aperfeiçoamento prático em técnicas avançadas, planejamento e naturalidade." },
-              { icon: RefreshCw, title: "Especializações em Enfermagem e Biomedicina Estética", text: "Atualização contínua para oferecer segurança, precisão e resultados equilibrados." },
-            ].map(({ icon: Icon, title, text }) => (
+            {company.qualifications.items.map(([title, text], index) => {
+              const Icon = [GraduationCap, Award, BookOpen, Sparkles, RefreshCw][index];
+              return (
               <article className="qualification-card" key={title}>
                 <Icon aria-hidden="true" />
                 <h3>{title}</h3>
                 <p>{text}</p>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Earshutt */}
-      <section id="earshutt">
-        <div className="wrap earshutt-grid">
-          <div className="ear-svg-wrap reveal" id="earWrap">
+      <section id="feature">
+        <div className="wrap feature-grid">
+          <div className="ear-svg-wrap reveal" id="featureWrap">
             <svg viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg">
               <path className="ear-path" d="M140 40 C90 40 55 85 55 140 C55 175 75 190 78 215 C81 240 65 250 70 275 C75 300 105 300 115 280 C122 266 118 250 128 240 C145 222 170 210 172 175 C174 140 165 100 140 40 Z" />
               <path className="ear-path" d="M118 95 C98 100 88 125 92 150 C95 172 112 178 112 195" style={{ strokeDasharray: 400, strokeDashoffset: 400, transitionDelay: ".5s" }} />
               <circle className="ear-dot" cx="112" cy="195" r="3.4" />
             </svg>
           </div>
-          <div className="earshutt-text reveal delay-1">
-            <span className="eyebrow on-dark">Especialidade exclusiva</span>
-            <h2>Otomodelação Earshutt: transformação com naturalidade</h2>
-            <p>Um procedimento minimamente invasivo para reequilibrar a aparência das orelhas, devolvendo harmonia ao rosto com um resultado discreto e natural — sempre a partir de uma avaliação individual.</p>
+          <div className="feature-text reveal delay-1">
+            <span className="eyebrow on-dark">{company.feature.eyebrow}</span>
+            <h2>{company.feature.title}</h2>
+            <p>{company.feature.description}</p>
             <ul className="benefit-list">
-              <li>Melhora da aparência das orelhas</li>
-              <li>Procedimento minimamente invasivo</li>
-              <li>Resultado natural</li>
-              <li>Recuperação orientada</li>
-              <li>Avaliação individualizada</li>
+              {company.feature.benefits.map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}
             </ul>
-            <a href={waLink("Olá, gostaria de saber se a Otomodelação Earshutt é indicada para mim.")} className="btn btn-solid">Quero saber se esse procedimento é para mim</a>
+            <a href={waLink(company.messages.feature)} className="btn btn-solid">{company.feature.action}</a>
           </div>
         </div>
       </section>
 
-      {/* Procedimentos */}
       <Services>
         <div className="wrap">
           <div className="section-head reveal">
-            <span className="eyebrow">Portfólio</span>
-            <h2>Procedimentos</h2>
-            <p>Cada tratamento parte de uma avaliação individual, pensada para o seu objetivo e para preservar sua identidade.</p>
+            <span className="eyebrow">{company.services.eyebrow}</span>
+            <h2>{company.services.title}</h2>
+            <p>{company.services.description}</p>
           </div>
           <div className="proc-tabs reveal">
-            {(["facial", "pele", "corporal"] as const).map((k) => (
+            {(["primary", "complementary", "additional"] as const).map((k) => (
               <button key={k} className={"proc-tab" + (tab === k ? " active" : "")} onClick={() => setTab(k)}>
-                {k === "facial" ? "Harmonização Facial" : k === "pele" ? "Estética da Pele" : "Corporal"}
+                {k === "primary"
+                  ? company.services.categories.principal.label
+                  : k === "complementary"
+                    ? company.services.categories.complementary.label
+                    : company.services.categories.additional.label}
               </button>
             ))}
           </div>
           <div className="reveal">
-            {tab === "facial" && <ServiceList items={facial} />}
-            {tab === "pele" && <ServiceList items={pele} />}
-            {tab === "corporal" && <ServiceList items={corporal} />}
+            {tab === "primary" && <ServiceList items={primaryServices} />}
+            {tab === "complementary" && <ServiceList items={complementaryServices} />}
+            {tab === "additional" && <ServiceList items={additionalServices} />}
           </div>
         </div>
       </Services>
@@ -371,17 +352,12 @@ function CompanyTemplate() {
       <section id="diferenciais">
         <div className="wrap">
           <div className="section-head center reveal">
-            <span className="eyebrow">Por que escolher nossa empresa</span>
-            <h2>Técnica e sensibilidade em equilíbrio</h2>
-            <p>Uma experiência construída para respeitar seus traços, seus objetivos e o seu tempo.</p>
+            <span className="eyebrow">{company.differentials.eyebrow}</span>
+            <h2>{company.differentials.title}</h2>
+            <p>{company.differentials.description}</p>
           </div>
           <div className="choice-grid reveal">
-            {[
-              ["01", "Escuta individual", "Cada atendimento começa com uma conversa cuidadosa sobre necessidades e expectativas."],
-              ["02", "Resultados naturais", "Planejamento orientado a valorizar a beleza sem apagar características pessoais."],
-              ["03", "Conduta personalizada", "Protocolos definidos de acordo com a avaliação e o momento de cada paciente."],
-              ["04", "Cuidado contínuo", "Orientação clara antes, durante e após cada procedimento realizado."],
-            ].map(([n, h, p]) => (
+            {company.differentials.items.map(([n, h, p]) => (
               <article className="choice-card" key={n}>
                 <span className="choice-num">{n}</span>
                 <h3>{h}</h3>
@@ -392,22 +368,16 @@ function CompanyTemplate() {
         </div>
       </section>
 
-      {/* Estrutura da Clínica */}
       <section id="estrutura">
         <div className="wrap clinic-grid">
           <div className="clinic-intro reveal">
-            <span className="eyebrow on-dark">Estrutura da Clínica</span>
-            <h2>Um espaço preparado para acolher você</h2>
-            <p>Da chegada ao pós-procedimento, cada detalhe foi pensado para proporcionar uma experiência tranquila, reservada e cuidadosa.</p>
-            <a href={waLink("Olá, gostaria de conhecer a estrutura da clínica e agendar uma avaliação.")} className="btn btn-outline">Conhecer a clínica</a>
+            <span className="eyebrow on-dark">{company.structure.eyebrow}</span>
+            <h2>{company.structure.title}</h2>
+            <p>{company.structure.description}</p>
+            <a href={waLink(company.messages.structure)} className="btn btn-outline">{company.structure.action}</a>
           </div>
           <div className="clinic-features reveal delay-1">
-            {[
-              ["I", "Atendimento reservado", "Privacidade e atenção individual em todas as etapas."],
-              ["II", "Ambiente acolhedor", "Conforto e bem-estar desde o primeiro contato."],
-              ["III", "Cuidado em cada detalhe", "Uma experiência organizada para que você se sinta segura."],
-              ["IV", "Localização acessível", `Estrutura em região central de ${company.locationLabel}.`],
-            ].map(([n, h, p]) => (
+            {company.structure.items.map(([n, h, p]) => (
               <article className="clinic-feature" key={n}>
                 <span className="clinic-num">{n}</span>
                 <div>
@@ -420,11 +390,10 @@ function CompanyTemplate() {
         </div>
       </section>
 
-      {/* Resultados */}
       <Gallery>
         <div className="results-shell reveal">
           <div className="results-topline">
-            <span className="eyebrow">Resultados</span>
+            <span className="eyebrow">{company.gallery.eyebrow}</span>
             <span className="results-count">{String(resultSlide + 1).padStart(2, "0")} / {String(resultSlides.length).padStart(2, "0")}</span>
           </div>
 
@@ -440,10 +409,10 @@ function CompanyTemplate() {
                   <span className="result-angle">{slide.angle}</span>
                 </div>
                 <div className="result-info">
-                  <span className="result-kicker">Antes e depois</span>
+                  <span className="result-kicker">{company.gallery.resultLabel}</span>
                   <h2>{slide.procedure}</h2>
                   <dl>
-                    <div><dt>Objetivo</dt><dd>{slide.objective}</dd></div>
+                    <div><dt>{company.gallery.objectiveLabel}</dt><dd>{slide.objective}</dd></div>
                   </dl>
                 </div>
               </article>
@@ -451,13 +420,13 @@ function CompanyTemplate() {
           </div>
 
           <div className="results-controls">
-            <button type="button" className="result-arrow" aria-label="Slide anterior" onClick={() => setResultSlide((current) => (current - 1 + resultSlides.length) % resultSlides.length)}>←</button>
-            <div className="result-dots" aria-label="Selecionar slide">
+            <button type="button" className="result-arrow" aria-label={company.accessibility.previousSlide} onClick={() => setResultSlide((current) => (current - 1 + resultSlides.length) % resultSlides.length)}>←</button>
+            <div className="result-dots" aria-label={company.accessibility.selectSlide}>
               {resultSlides.map((_, index) => (
-                <button type="button" key={index} className={index === resultSlide ? "active" : ""} aria-label={`Ir para o slide ${index + 1}`} aria-current={index === resultSlide ? "true" : undefined} onClick={() => setResultSlide(index)} />
+                <button type="button" key={index} className={index === resultSlide ? "active" : ""} aria-label={`${company.accessibility.goToSlide} ${index + 1}`} aria-current={index === resultSlide ? "true" : undefined} onClick={() => setResultSlide(index)} />
               ))}
             </div>
-            <button type="button" className="result-arrow" aria-label="Próximo slide" onClick={() => setResultSlide((current) => (current + 1) % resultSlides.length)}>→</button>
+            <button type="button" className="result-arrow" aria-label={company.accessibility.nextSlide} onClick={() => setResultSlide((current) => (current + 1) % resultSlides.length)}>→</button>
           </div>
         </div>
       </Gallery>
@@ -466,39 +435,34 @@ function CompanyTemplate() {
       <Testimonials>
         <div className="wrap">
           <div className="section-head center reveal">
-            <span className="eyebrow">Depoimentos</span>
-            <h2>Quem viveu a experiência</h2>
+            <span className="eyebrow">{company.testimonials.eyebrow}</span>
+            <h2>{company.testimonials.title}</h2>
           </div>
           <div className="proof-grid reveal">
-            {[
-              ["Atendimento cuidadoso do início ao fim. Resultado super natural, exatamente o que eu esperava.", "Relato ilustrativo"],
-              ["Profissionalismo e técnica impecáveis. Me senti segura em cada etapa do procedimento.", "Relato ilustrativo"],
-              ["A Otomodelação mudou minha autoestima. Recomendo de olhos fechados.", "Relato ilustrativo"],
-            ].map(([q, n]) => (
+            {company.testimonials.items.map(([q, n]) => (
               <div className="proof-card" key={q}>
-                <div className="stars">★★★★★</div>
+                <div className="stars">{company.testimonials.stars}</div>
                 <p>"{q}"</p>
                 <div className="proof-name">{n}</div>
               </div>
             ))}
           </div>
-          <p className="disclaimer">Resultados individuais podem variar. Imagens de antes/depois utilizadas mediante autorização da paciente. Avaliações reais de pacientes atendidas na clínica.</p>
+          <p className="disclaimer">{company.testimonials.disclaimer}</p>
         </div>
       </Testimonials>
 
-      {/* Cursos e mentorias */}
-      <section id="mentorias">
+      <section id="secondary-offer">
         <div className="wrap mentorship-shell reveal">
           <div className="mentorship-copy">
-            <span className="eyebrow">Para profissionais</span>
-            <h2>Conhecimento que também transforma carreiras</h2>
-            <p>Além dos atendimentos, nossa equipe compartilha experiência por meio de cursos e mentorias voltados a profissionais que desejam aperfeiçoar suas técnicas, ampliar sua segurança e elevar o nível dos seus resultados.</p>
+            <span className="eyebrow">{company.secondaryOffer.eyebrow}</span>
+            <h2>{company.secondaryOffer.title}</h2>
+            <p>{company.secondaryOffer.description}</p>
           </div>
           <div className="mentorship-options">
-            <div><Ear aria-hidden="true" /><span>Mentoria em Otomodelação</span></div>
-            <div><Sparkles aria-hidden="true" /><span>Mentoria em Toxina Botulínica</span></div>
+            <div><Ear aria-hidden="true" /><span>{company.secondaryOffer.items[0]}</span></div>
+            <div><Sparkles aria-hidden="true" /><span>{company.secondaryOffer.items[1]}</span></div>
           </div>
-          <a href={waLink("Olá! Gostaria de receber informações sobre os cursos e mentorias.")} className="btn btn-outline on-light">Conhecer cursos e mentorias</a>
+          <a href={waLink(company.messages.secondaryOffer)} className="btn btn-outline on-light">{company.secondaryOffer.action}</a>
         </div>
       </section>
 
@@ -506,22 +470,21 @@ function CompanyTemplate() {
       <FAQ>
         <div className="wrap">
           <div className="section-head reveal">
-            <span className="eyebrow">Conteúdo e orientação</span>
-            <h2>Informação para escolher com segurança</h2>
+            <span className="eyebrow">{company.faq.eyebrow}</span>
+            <h2>{company.faq.title}</h2>
           </div>
           <div className="content-grid reveal">
-            {[
-              { icon: BookOpen, title: "Dúvidas frequentes", text: "Respostas claras sobre procedimentos, cuidados e recuperação." },
-              { icon: PlayCircle, title: "Vídeos da empresa", text: "Explicações profissionais sobre nossos serviços e soluções." },
-              { icon: FileText, title: "Cuidados e orientações", text: "Informações importantes para antes e depois dos procedimentos." },
-            ].map(({ icon: Icon, title, text }) => (
+            {company.faq.items.map(([title, text], index) => {
+              const Icon = [BookOpen, PlayCircle, FileText][index];
+              return (
               <a className="content-card" href={IG_URL} target="_blank" rel="noreferrer" key={title}>
                 <Icon aria-hidden="true" />
                 <h3>{title}</h3>
                 <p>{text}</p>
-                <span>Ver no Instagram →</span>
+                <span>{company.faq.action} →</span>
               </a>
-            ))}
+              );
+            })}
           </div>
         </div>
       </FAQ>
@@ -531,19 +494,13 @@ function CompanyTemplate() {
         <div className="wrap">
           <div className="service-heading reveal">
             <div>
-              <span className="eyebrow">Como funciona o atendimento</span>
-              <h2>Uma jornada simples, cuidadosa e personalizada</h2>
+              <span className="eyebrow">{company.journey.eyebrow}</span>
+              <h2>{company.journey.title}</h2>
             </div>
-            <p>Você recebe orientação em cada etapa, da primeira conversa ao acompanhamento após o procedimento.</p>
+            <p>{company.journey.description}</p>
           </div>
           <ol className="service-steps reveal">
-            {[
-              ["01", "Primeiro contato", "Fale com a equipe pelo WhatsApp e conte o que deseja cuidar."],
-              ["02", "Avaliação individual", "Nossa equipe analisa suas necessidades, objetivos e expectativas."],
-              ["03", "Plano personalizado", "As possibilidades são apresentadas com clareza e definidas em conjunto."],
-              ["04", "Procedimento", "O atendimento acontece com atenção ao conforto, à segurança e à naturalidade."],
-              ["05", "Acompanhamento", "Você recebe as orientações necessárias para o período pós-procedimento."],
-            ].map(([n, h, p]) => (
+            {company.journey.items.map(([n, h, p]) => (
               <li className="service-step" key={n}>
                 <span>{n}</span>
                 <h3>{h}</h3>
@@ -552,7 +509,7 @@ function CompanyTemplate() {
             ))}
           </ol>
           <div className="service-action reveal">
-            <a href={waLink("Olá, gostaria de entender como funciona o atendimento e agendar uma avaliação.")} className="btn btn-solid gold">Iniciar atendimento</a>
+            <a href={waLink(company.messages.journey)} className="btn btn-solid gold">{company.journey.action}</a>
           </div>
         </div>
       </section>
@@ -561,25 +518,25 @@ function CompanyTemplate() {
       <section id="contato">
         <div className="wrap">
           <div className="section-head center reveal">
-            <span className="eyebrow">Entre em contato</span>
-            <h2>Fale com nossa equipe</h2>
-            <p>Atendimento personalizado pelo WhatsApp. Tire suas dúvidas e agende sua avaliação.</p>
+            <span className="eyebrow">{company.contactSection.eyebrow}</span>
+            <h2>{company.contactSection.title}</h2>
+            <p>{company.contactSection.description}</p>
           </div>
           <div className="contato-grid reveal">
-            <a className="contato-card" href={waLink("Olá, gostaria de agendar uma avaliação.")} target="_blank" rel="noreferrer">
-              <img src={images.icons.whatsapp} alt="WhatsApp" />
+            <a className="contato-card" href={waLink(company.messages.schedule)} target="_blank" rel="noreferrer">
+              <img src={images.icons.whatsapp} alt={company.contactSection.whatsappLabel} />
               <div>
-                <span className="contato-label">WhatsApp</span>
+                <span className="contato-label">{company.contactSection.whatsappLabel}</span>
                 <strong>{WA_DISPLAY}</strong>
-                <em>Toque para conversar agora</em>
+                <em>{company.contactSection.whatsappHint}</em>
               </div>
             </a>
             <a className="contato-card" href={IG_URL} target="_blank" rel="noreferrer">
-              <img src={images.icons.instagram} alt="Instagram" />
+              <img src={images.icons.instagram} alt={company.contactSection.instagramLabel} />
               <div>
-                <span className="contato-label">Instagram</span>
+                <span className="contato-label">{company.contactSection.instagramLabel}</span>
                 <strong>{company.contact.instagramHandle}</strong>
-                <em>Acompanhe resultados e bastidores</em>
+                <em>{company.contactSection.instagramHint}</em>
               </div>
             </a>
           </div>
@@ -590,16 +547,16 @@ function CompanyTemplate() {
       <section id="localizacao">
         <div className="wrap location-grid">
           <div className="location-text reveal">
-            <span className="eyebrow">Localização</span>
-            <h2>Onde estamos</h2>
+            <span className="eyebrow">{company.location.eyebrow}</span>
+            <h2>{company.location.title}</h2>
             <address>{company.address.street}<br />{company.address.city} – {company.address.state}, {company.address.postalCode}</address>
             <div className="location-actions">
-              <a className="btn btn-outline on-light" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.address.mapsQuery)}`}>Ver no Google Maps</a>
-              <a className="btn btn-outline on-light" target="_blank" rel="noreferrer" href={`https://waze.com/ul?q=${encodeURIComponent(company.address.mapsQuery)}`}>Traçar rota pelo Waze</a>
+              <a className="btn btn-outline on-light" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.address.mapsQuery)}`}>{company.location.mapsAction}</a>
+              <a className="btn btn-outline on-light" target="_blank" rel="noreferrer" href={`https://waze.com/ul?q=${encodeURIComponent(company.address.mapsQuery)}`}>{company.location.routeAction}</a>
             </div>
           </div>
           <div className="map-frame reveal delay-1">
-            <iframe title="Mapa" src={`https://www.google.com/maps?q=${encodeURIComponent(company.address.mapsQuery)}&output=embed`} width="100%" height="100%" style={{ border: 0, filter: "grayscale(1) contrast(1.05)" }} loading="lazy"></iframe>
+            <iframe title={company.accessibility.map} src={`https://www.google.com/maps?q=${encodeURIComponent(company.address.mapsQuery)}&output=embed`} width="100%" height="100%" style={{ border: 0, filter: "grayscale(1) contrast(1.05)" }} loading="lazy"></iframe>
           </div>
         </div>
       </section>
@@ -607,10 +564,10 @@ function CompanyTemplate() {
       {/* Final CTA */}
       <CTA>
         <div className="wrap content reveal">
-          <span className="eyebrow on-dark">Próximo passo</span>
-          <h2>Pronta para descobrir o procedimento ideal para você?</h2>
-          <p>Agende uma avaliação personalizada e receba uma orientação segura para o seu caso.</p>
-          <a href={waLink("Olá, gostaria de agendar uma avaliação.")} className="btn btn-solid gold">Agendar avaliação pelo WhatsApp</a>
+          <span className="eyebrow on-dark">{company.cta.eyebrow}</span>
+          <h2>{company.cta.title}</h2>
+          <p>{company.cta.description}</p>
+          <a href={waLink(company.messages.schedule)} className="btn btn-solid gold">{company.cta.action}</a>
         </div>
       </CTA>
 
@@ -619,25 +576,19 @@ function CompanyTemplate() {
           <div className="footer-grid">
             <div className="footer-col">
               <h4>{company.name}</h4>
-              <p>Harmonização Facial · Otomodelação Earshutt</p>
+              <p>{company.footer.description}</p>
               <p>{company.locationLabel}</p>
             </div>
             <div className="footer-col">
-              <h4>Navegação</h4>
-              <a href="#sobre">Sobre</a>
-              <a href="#formacao">Formação</a>
-              <a href="#procedimentos">Procedimentos</a>
-              <a href="#estrutura">Estrutura da Clínica</a>
-              <a href="#mentorias">Cursos e mentorias</a>
-              <a href="#conteudos">Conteúdos</a>
-              <a href="#localizacao">Localização</a>
+              <h4>{company.footer.navigationTitle}</h4>
+              {company.footer.navigation.map(([label, href]) => <a href={href} key={href}>{label}</a>)}
             </div>
             <div className="footer-col">
-              <h4>Contato</h4>
+              <h4>{company.footer.contactTitle}</h4>
               <a href={WA} target="_blank" rel="noreferrer" className="footer-inline"><img src={images.icons.whatsapp} alt="" />{WA_DISPLAY}</a>
               <a href={IG_URL} target="_blank" rel="noreferrer" className="footer-inline"><img src={images.icons.instagram} alt="" />{company.contact.instagramHandle}</a>
               <p>{company.address.street} · {company.address.city}, {company.address.state}</p>
-              <a href={waLink(company.messages.career)} target="_blank" rel="noreferrer" className="footer-careers"><BriefcaseBusiness aria-hidden="true" />Trabalhe conosco · Envie seu currículo</a>
+              <a href={waLink(company.messages.career)} target="_blank" rel="noreferrer" className="footer-careers"><BriefcaseBusiness aria-hidden="true" />{company.footer.careerAction}</a>
             </div>
           </div>
           <div className="footer-bottom">
@@ -833,7 +784,7 @@ header.scrolled .logo-mark{height:36px;}
 
 /* Sections */
 section{padding:130px 0;}
-section > .wrap,#resultados > .results-shell{position:relative;z-index:2;}
+section > .wrap,#gallery > .results-shell{position:relative;z-index:2;}
 @media (max-width:768px){section{padding:80px 0;}}
 .section-head{max-width:680px;margin-bottom:64px;}
 .section-head .eyebrow{display:block;margin-bottom:18px;}
@@ -870,8 +821,7 @@ section > .wrap,#resultados > .results-shell{position:relative;z-index:2;}
 .about-text .btn{margin-top:38px;}
 @media (max-width:860px){.about-grid{grid-template-columns:1fr;gap:44px;}}
 
-/* Formação e Especializações */
-#formacao{background:var(--warm-white);}
+#qualifications{background:var(--warm-white);}
 .qualification-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:90px;align-items:start;}
 .qualification-heading{position:sticky;top:120px;}
 .qualification-heading .eyebrow{display:block;margin-bottom:18px;}
@@ -892,10 +842,9 @@ section > .wrap,#resultados > .results-shell{position:relative;z-index:2;}
 }
 @media (max-width:520px){.qualification-cards{grid-template-columns:1fr;}.qualification-card:last-child{grid-column:auto;}}
 
-/* Earshutt */
-#earshutt{background:var(--graphite);color:var(--warm-white);position:relative;overflow:hidden;}
-#earshutt h2{color:var(--warm-white);}
-.earshutt-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+#feature{background:var(--graphite);color:var(--warm-white);position:relative;overflow:hidden;}
+#feature h2{color:var(--warm-white);}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
 .ear-svg-wrap{display:flex;align-items:center;justify-content:center;position:relative;}
 .ear-svg-wrap svg{width:100%;max-width:340px;height:auto;}
 .ear-path{fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round;
@@ -904,16 +853,15 @@ section > .wrap,#resultados > .results-shell{position:relative;z-index:2;}
 .ear-svg-wrap.in .ear-path{stroke-dashoffset:0;}
 .ear-dot{fill:var(--gold);opacity:0;transition:opacity .6s ease .4s;}
 .ear-svg-wrap.in .ear-dot{opacity:1;}
-.earshutt-text h2{font-size:clamp(30px,3.8vw,48px);line-height:1.16;font-weight:400;}
-.earshutt-text p{margin-top:22px;color:rgba(248,247,244,0.75);font-weight:300;font-size:16px;line-height:1.85;}
+.feature-text h2{font-size:clamp(30px,3.8vw,48px);line-height:1.16;font-weight:400;}
+.feature-text p{margin-top:22px;color:rgba(248,247,244,0.75);font-weight:300;font-size:16px;line-height:1.85;}
 .benefit-list{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:16px 26px;}
 .benefit-list li{font-size:13.5px;padding-bottom:14px;border-bottom:1px solid var(--hairline-dark);
   color:var(--warm-white);font-weight:400;}
-.earshutt-text .btn{margin-top:38px;}
-@media (max-width:860px){.earshutt-grid{grid-template-columns:1fr;gap:44px;}.benefit-list{grid-template-columns:1fr;}}
+.feature-text .btn{margin-top:38px;}
+@media (max-width:860px){.feature-grid{grid-template-columns:1fr;gap:44px;}.benefit-list{grid-template-columns:1fr;}}
 
-/* Procedimentos */
-#procedimentos{background:var(--warm-white);}
+#services{background:var(--warm-white);}
 .proc-tabs{display:flex;gap:10px;margin-bottom:50px;flex-wrap:wrap;}
 .proc-tab{padding:12px 24px;border:1px solid var(--hairline);font-size:11.5px;
   letter-spacing:0.16em;text-transform:uppercase;font-weight:600;color:var(--grey-text);
@@ -948,7 +896,6 @@ section > .wrap,#resultados > .results-shell{position:relative;z-index:2;}
 @media (max-width:900px){.choice-grid{grid-template-columns:1fr 1fr;}}
 @media (max-width:560px){.choice-grid{grid-template-columns:1fr;}.choice-card{min-height:auto;}}
 
-/* Estrutura da Clínica */
 #estrutura{background:var(--graphite);color:var(--warm-white);position:relative;overflow:hidden;}
 #estrutura::before{content:'';position:absolute;right:-15%;top:-45%;width:620px;height:620px;
   border:1px solid rgba(240,191,76,.12);border-radius:50%;pointer-events:none;}
@@ -971,8 +918,7 @@ section > .wrap,#resultados > .results-shell{position:relative;z-index:2;}
   #estrutura::before{right:-70%;top:-20%;}
 }
 
-/* Resultados */
-#resultados{padding:110px 5%;background:var(--warm-white);}
+#gallery{padding:110px 5%;background:var(--warm-white);}
 .results-shell{width:100%;max-width:1220px;margin:0 auto;}
 .results-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
 .results-count{font-size:10px;letter-spacing:.2em;color:var(--grey-text);}
@@ -1000,7 +946,7 @@ section > .wrap,#resultados > .results-shell{position:relative;z-index:2;}
 .result-dots button{width:26px;height:2px;background:var(--hairline);border:0;cursor:pointer;transition:all .35s;padding:0;}
 .result-dots button.active{width:52px;background:var(--gold);}
 @media (max-width:860px){
-  #resultados{padding:76px 20px;}
+  #gallery{padding:76px 20px;}
   .results-stage{min-height:780px;}
   .result-slide{grid-template-columns:1fr;grid-template-rows:minmax(0,72%) minmax(190px,28%);}
   .result-info{padding:32px 28px;}
@@ -1020,7 +966,7 @@ section > .wrap,#resultados > .results-shell{position:relative;z-index:2;}
 }
 
 /* Proof */
-#depoimentos{background:var(--white);}
+#testimonials{background:var(--white);}
 .proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
   background:var(--hairline);border:1px solid var(--hairline);margin-bottom:60px;}
 .proof-card{background:var(--white);padding:40px 34px;}
@@ -1033,8 +979,7 @@ section > .wrap,#resultados > .results-shell{position:relative;z-index:2;}
 .disclaimer{font-size:12px;color:var(--grey-mid);font-weight:300;max-width:640px;margin:0 auto;
   text-align:center;line-height:1.7;padding-top:24px;border-top:1px solid var(--hairline);}
 
-/* Cursos e mentorias */
-#mentorias{background:var(--warm-white);padding:90px 0;}
+#secondary-offer{background:var(--warm-white);padding:90px 0;}
 .mentorship-shell{display:grid;grid-template-columns:1.15fr .85fr;gap:50px 80px;align-items:end;}
 .mentorship-copy .eyebrow{display:block;margin-bottom:18px;}
 .mentorship-copy h2{font-size:clamp(30px,3.6vw,46px);line-height:1.14;}

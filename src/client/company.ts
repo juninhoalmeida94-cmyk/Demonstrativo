@@ -1,145 +1,296 @@
 export const company = {
-  name: "Nome da Empresa",
-  shortName: "Empresa",
-  professionalName: "Especialista Responsável",
-  tagline: "A sua melhor versão.",
-  category: "Atendimento especializado",
-  locationLabel: "Sua cidade • UF",
+  name: "[NOME DA EMPRESA]",
+  shortName: "[NOME DA EMPRESA]",
+  professionalName: "[NOME]",
+  tagline: "[SLOGAN]",
+  category: "[CATEGORIA]",
+  locationLabel: "[CIDADE • ESTADO]",
+
+  seo: {
+    title: "[TÍTULO SEO]",
+    description: "[DESCRIÇÃO SEO]",
+    keywords: ["[PALAVRA-CHAVE]", "[PALAVRA-CHAVE]", "[PALAVRA-CHAVE]"],
+    openGraphTitle: "[TÍTULO SEO]",
+    openGraphDescription: "[DESCRIÇÃO SEO]",
+  },
+
   contact: {
-    whatsappNumber: "5500000000000",
-    whatsappDisplay: "(00) 00000-0000",
-    instagramHandle: "@suaempresa",
-    instagramUrl: "https://www.instagram.com/",
-    email: "contato@suaempresa.com.br",
+    whatsappNumber: "",
+    whatsappDisplay: "[WHATSAPP]",
+    instagramHandle: "[INSTAGRAM]",
+    instagramUrl: "#",
+    email: "[E-MAIL]",
   },
+
   address: {
-    street: "Rua Exemplo, 100 – Centro",
-    city: "Sua cidade",
-    state: "UF",
-    postalCode: "00000-000",
-    country: "BR",
-    mapsQuery: "Rua Exemplo, 100, Centro",
+    street: "[ENDEREÇO]",
+    city: "[CIDADE]",
+    state: "[ESTADO]",
+    postalCode: "[CEP]",
+    country: "[PAÍS]",
+    mapsQuery: "[ENDEREÇO]",
   },
-  navigation: [
-    ["Início", "#hero"],
-    ["Sobre", "#sobre"],
-    ["Especialidade", "#earshutt"],
-    ["Serviços", "#procedimentos"],
-    ["Galeria", "#resultados"],
-    ["Contato", "#contato"],
-  ],
+
+  accessibility: {
+    menu: "[MENU]",
+    whatsapp: "[WHATSAPP]",
+    previousSlide: "[SLIDE ANTERIOR]",
+    nextSlide: "[PRÓXIMO SLIDE]",
+    selectSlide: "[SELECIONAR SLIDE]",
+    goToSlide: "[IR PARA O SLIDE]",
+    map: "[MAPA]",
+  },
+
+  navigation: {
+    items: [
+      ["[ITEM DE NAVEGAÇÃO]", "#hero"],
+      ["[ITEM DE NAVEGAÇÃO]", "#sobre"],
+      ["[ITEM DE NAVEGAÇÃO]", "#feature"],
+      ["[ITEM DE NAVEGAÇÃO]", "#services"],
+      ["[ITEM DE NAVEGAÇÃO]", "#gallery"],
+      ["[ITEM DE NAVEGAÇÃO]", "#contato"],
+    ],
+    action: "[TEXTO DO BOTÃO]",
+  },
+
   hero: {
-    eyebrow: "ATENDIMENTO ESPECIALIZADO • SUA CIDADE • UF",
-    title: "A experiência mais elegante é aquela criada especialmente para você.",
-    description:
-      "Soluções personalizadas para valorizar o que importa, com cuidado, segurança e excelência.",
-    highlight: "Especialista em soluções personalizadas",
-    primaryAction: "Agendar atendimento",
-    secondaryAction: "Conhecer serviços",
-    photoAlt: "Especialista responsável",
-    scrollLabel: "Role",
+    eyebrow: "[SUBTÍTULO]",
+    title: "[TÍTULO PRINCIPAL]",
+    description: "[DESCRIÇÃO]",
+    highlight: "[DESTAQUE]",
+    primaryAction: "[TEXTO DO BOTÃO]",
+    secondaryAction: "[TEXTO DO BOTÃO]",
+    photoAlt: "[DESCRIÇÃO DA IMAGEM]",
+    scrollLabel: "[ROLAR]",
+    floatingAction: "[TEXTO DO BOTÃO]",
   },
+
+  authority: {
+    eyebrow: "[SUBTÍTULO]",
+    title: "[TÍTULO DA SEÇÃO]",
+    items: [
+      ["I", "[TÍTULO]", "[DESCRIÇÃO]"],
+      ["II", "[TÍTULO]", "[DESCRIÇÃO]"],
+      ["III", "[TÍTULO]", "[DESCRIÇÃO]"],
+      ["IV", "[TÍTULO]", "[DESCRIÇÃO]"],
+      ["V", "[TÍTULO]", "[DESCRIÇÃO]"],
+      ["VI", "[TÍTULO]", "[DESCRIÇÃO]"],
+    ],
+  },
+
   about: {
-    eyebrow: "Sobre",
-    title: "Especialista Responsável",
-    paragraphs: [
-      "Conhecimento técnico, olhar refinado e atendimento humanizado se unem para entregar resultados seguros e alinhados à individualidade de cada cliente.",
-      "Uma trajetória construída sobre cuidado, dedicação e aperfeiçoamento constante sustenta soluções personalizadas e uma experiência de alto padrão.",
-    ],
-    credentials: [
-      "Especialista em sua área de atuação",
-      "Referência em soluções personalizadas",
-      "Atendimento individualizado e humanizado",
-      "Serviços avançados e de alta qualidade",
+    eyebrow: "[SUBTÍTULO]",
+    title: "[TÍTULO DA SEÇÃO]",
+    paragraphs: ["[DESCRIÇÃO]", "[DESCRIÇÃO]"],
+    credentials: ["[ITEM DA LISTA]", "[ITEM DA LISTA]", "[ITEM DA LISTA]", "[ITEM DA LISTA]"],
+    action: "[TEXTO DO BOTÃO]",
+  },
+
+  qualifications: {
+    eyebrow: "[SUBTÍTULO]",
+    title: "[TÍTULO DA SEÇÃO]",
+    description: "[DESCRIÇÃO]",
+    items: [
+      ["[TÍTULO]", "[DESCRIÇÃO]"],
+      ["[TÍTULO]", "[DESCRIÇÃO]"],
+      ["[TÍTULO]", "[DESCRIÇÃO]"],
+      ["[TÍTULO]", "[DESCRIÇÃO]"],
+      ["[TÍTULO]", "[DESCRIÇÃO]"],
     ],
   },
+
+  feature: {
+    eyebrow: "[SUBTÍTULO]",
+    title: "[TÍTULO DA SEÇÃO]",
+    description: "[DESCRIÇÃO]",
+    benefits: [
+      "[ITEM DA LISTA]",
+      "[ITEM DA LISTA]",
+      "[ITEM DA LISTA]",
+      "[ITEM DA LISTA]",
+      "[ITEM DA LISTA]",
+    ],
+    action: "[TEXTO DO BOTÃO]",
+  },
+
   services: {
-    eyebrow: "Portfólio",
-    title: "Serviços",
-    description:
-      "Cada serviço parte de uma avaliação individual, pensada para o seu objetivo e para preservar sua identidade.",
+    eyebrow: "[SUBTÍTULO]",
+    title: "[TÍTULO DA SEÇÃO]",
+    description: "[DESCRIÇÃO]",
+    itemAction: "[TEXTO DO BOTÃO]",
     categories: {
       principal: {
-        label: "Soluções principais",
+        label: "[CATEGORIA]",
         items: [
-          ["Serviço personalizado", "Uma solução planejada para suas necessidades."],
-          ["Consultoria especializada", "Orientação clara para alcançar seus objetivos."],
-          ["Experiência premium", "Cuidado e atenção em todos os detalhes."],
-          ["Solução completa", "Acompanhamento do início ao fim."],
+          ["[NOME DO SERVIÇO]", "[DESCRIÇÃO DO SERVIÇO]"],
+          ["[NOME DO SERVIÇO]", "[DESCRIÇÃO DO SERVIÇO]"],
+          ["[NOME DO SERVIÇO]", "[DESCRIÇÃO DO SERVIÇO]"],
+          ["[NOME DO SERVIÇO]", "[DESCRIÇÃO DO SERVIÇO]"],
         ],
       },
       complementary: {
-        label: "Serviços complementares",
+        label: "[CATEGORIA]",
         items: [
-          ["Avaliação individual", "Análise completa e direcionada."],
-          ["Planejamento", "Estratégia criada para cada cliente."],
-          ["Acompanhamento", "Suporte contínuo em todas as etapas."],
-          ["Atendimento exclusivo", "Tempo, privacidade e atenção individual."],
+          ["[NOME DO SERVIÇO]", "[DESCRIÇÃO DO SERVIÇO]"],
+          ["[NOME DO SERVIÇO]", "[DESCRIÇÃO DO SERVIÇO]"],
+          ["[NOME DO SERVIÇO]", "[DESCRIÇÃO DO SERVIÇO]"],
+          ["[NOME DO SERVIÇO]", "[DESCRIÇÃO DO SERVIÇO]"],
         ],
       },
       additional: {
-        label: "Outras soluções",
+        label: "[CATEGORIA]",
         items: [
-          ["Serviço sob medida", "Flexibilidade para diferentes objetivos."],
-          ["Programa especial", "Uma jornada completa e organizada."],
-          ["Atendimento recorrente", "Continuidade e evolução ao longo do tempo."],
-          ["Projeto exclusivo", "Soluções combinadas para cada necessidade."],
+          ["[NOME DO SERVIÇO]", "[DESCRIÇÃO DO SERVIÇO]"],
+          ["[NOME DO SERVIÇO]", "[DESCRIÇÃO DO SERVIÇO]"],
+          ["[NOME DO SERVIÇO]", "[DESCRIÇÃO DO SERVIÇO]"],
+          ["[NOME DO SERVIÇO]", "[DESCRIÇÃO DO SERVIÇO]"],
         ],
       },
     },
   },
+
+  differentials: {
+    eyebrow: "[SUBTÍTULO]",
+    title: "[TÍTULO DA SEÇÃO]",
+    description: "[DESCRIÇÃO]",
+    items: [
+      ["01", "[TÍTULO]", "[DESCRIÇÃO]"],
+      ["02", "[TÍTULO]", "[DESCRIÇÃO]"],
+      ["03", "[TÍTULO]", "[DESCRIÇÃO]"],
+      ["04", "[TÍTULO]", "[DESCRIÇÃO]"],
+    ],
+  },
+
+  structure: {
+    eyebrow: "[SUBTÍTULO]",
+    title: "[TÍTULO DA SEÇÃO]",
+    description: "[DESCRIÇÃO]",
+    action: "[TEXTO DO BOTÃO]",
+    items: [
+      ["I", "[TÍTULO]", "[DESCRIÇÃO]"],
+      ["II", "[TÍTULO]", "[DESCRIÇÃO]"],
+      ["III", "[TÍTULO]", "[DESCRIÇÃO]"],
+      ["IV", "[TÍTULO]", "[DESCRIÇÃO]"],
+    ],
+  },
+
   gallery: {
-    eyebrow: "Galeria",
-    counterLabel: "Resultados",
-    resultLabel: "Projeto em destaque",
-    objectiveLabel: "Objetivo",
+    eyebrow: "[SUBTÍTULO]",
+    resultLabel: "[LEGENDA]",
+    objectiveLabel: "[TÍTULO]",
     slides: [
-      ["video", "Solução personalizada", "Visão principal", "Criar uma experiência equilibrada e individual."],
-      ["video", "Atendimento especializado", "Visão comparativa", "Entregar um resultado natural e consistente."],
-      ["video", "Projeto completo", "Outro ângulo", "Valorizar cada detalhe de forma sutil."],
-      ["image", "Experiência premium", "Antes e depois", "Unir qualidade, cuidado e equilíbrio."],
-      ["video", "Solução personalizada", "Detalhe do resultado", "Aprimorar o resultado preservando a identidade."],
-      ["video", "Atendimento especializado", "Nova perspectiva", "Apresentar o resultado em diferentes ângulos."],
+      ["video", "[NOME DO PROJETO]", "[LEGENDA]", "[DESCRIÇÃO]"],
+      ["video", "[NOME DO PROJETO]", "[LEGENDA]", "[DESCRIÇÃO]"],
+      ["video", "[NOME DO PROJETO]", "[LEGENDA]", "[DESCRIÇÃO]"],
+      ["image", "[NOME DO PROJETO]", "[LEGENDA]", "[DESCRIÇÃO]"],
+      ["video", "[NOME DO PROJETO]", "[LEGENDA]", "[DESCRIÇÃO]"],
+      ["video", "[NOME DO PROJETO]", "[LEGENDA]", "[DESCRIÇÃO]"],
     ],
   },
+
   testimonials: {
-    eyebrow: "Depoimentos",
-    title: "Quem viveu a experiência",
+    eyebrow: "[SUBTÍTULO]",
+    title: "[TÍTULO DA SEÇÃO]",
+    stars: "★★★★★",
     items: [
-      ["Atendimento cuidadoso do início ao fim. O resultado ficou exatamente como eu esperava.", "Relato ilustrativo"],
-      ["Profissionalismo e atenção impecáveis. Senti segurança em cada etapa.", "Relato ilustrativo"],
-      ["A experiência superou minhas expectativas. Recomendo de olhos fechados.", "Relato ilustrativo"],
+      ["[DEPOIMENTO]", "[NOME DO CLIENTE]"],
+      ["[DEPOIMENTO]", "[NOME DO CLIENTE]"],
+      ["[DEPOIMENTO]", "[NOME DO CLIENTE]"],
     ],
-    disclaimer:
-      "Resultados individuais podem variar. Imagens e relatos devem ser utilizados mediante autorização dos clientes.",
+    disclaimer: "[AVISO]",
   },
+
+  secondaryOffer: {
+    eyebrow: "[SUBTÍTULO]",
+    title: "[TÍTULO DA SEÇÃO]",
+    description: "[DESCRIÇÃO]",
+    items: ["[ITEM DA LISTA]", "[ITEM DA LISTA]"],
+    action: "[TEXTO DO BOTÃO]",
+  },
+
   faq: {
-    eyebrow: "Conteúdo e orientação",
-    title: "Informação para escolher com segurança",
+    eyebrow: "[SUBTÍTULO]",
+    title: "[TÍTULO DA SEÇÃO]",
     items: [
-      ["Dúvidas frequentes", "Respostas claras sobre serviços, etapas e cuidados."],
-      ["Vídeos da empresa", "Explicações profissionais sobre soluções e experiências."],
-      ["Cuidados e orientações", "Informações importantes para cada etapa do atendimento."],
+      ["[FAQ]", "[RESPOSTA]"],
+      ["[FAQ]", "[RESPOSTA]"],
+      ["[FAQ]", "[RESPOSTA]"],
     ],
+    action: "[TEXTO DO LINK]",
   },
+
+  journey: {
+    eyebrow: "[SUBTÍTULO]",
+    title: "[TÍTULO DA SEÇÃO]",
+    description: "[DESCRIÇÃO]",
+    items: [
+      ["01", "[TÍTULO]", "[DESCRIÇÃO]"],
+      ["02", "[TÍTULO]", "[DESCRIÇÃO]"],
+      ["03", "[TÍTULO]", "[DESCRIÇÃO]"],
+      ["04", "[TÍTULO]", "[DESCRIÇÃO]"],
+      ["05", "[TÍTULO]", "[DESCRIÇÃO]"],
+    ],
+    action: "[TEXTO DO BOTÃO]",
+  },
+
+  contactSection: {
+    eyebrow: "[SUBTÍTULO]",
+    title: "[TÍTULO DA SEÇÃO]",
+    description: "[DESCRIÇÃO]",
+    whatsappLabel: "[WHATSAPP]",
+    whatsappHint: "[DESCRIÇÃO]",
+    instagramLabel: "[INSTAGRAM]",
+    instagramHint: "[DESCRIÇÃO]",
+  },
+
+  location: {
+    eyebrow: "[SUBTÍTULO]",
+    title: "[TÍTULO DA SEÇÃO]",
+    mapsAction: "[TEXTO DO BOTÃO]",
+    routeAction: "[TEXTO DO BOTÃO]",
+  },
+
   cta: {
-    eyebrow: "Próximo passo",
-    title: "Pronto para descobrir a solução ideal para você?",
-    description:
-      "Agende um atendimento personalizado e receba uma orientação segura para o seu caso.",
-    action: "Agendar pelo WhatsApp",
+    eyebrow: "[SUBTÍTULO]",
+    title: "[CHAMADA PARA AÇÃO]",
+    description: "[DESCRIÇÃO]",
+    action: "[TEXTO DO BOTÃO]",
   },
+
   footer: {
-    description: "Soluções personalizadas · Atendimento especializado",
-    copyright: "Todos os direitos reservados.",
-    signature: "Experiência premium",
+    description: "[DESCRIÇÃO]",
+    navigationTitle: "[TÍTULO]",
+    navigation: [
+      ["[LINK]", "#sobre"],
+      ["[LINK]", "#qualifications"],
+      ["[LINK]", "#services"],
+      ["[LINK]", "#estrutura"],
+      ["[LINK]", "#secondary-offer"],
+      ["[LINK]", "#conteudos"],
+      ["[LINK]", "#localizacao"],
+    ],
+    contactTitle: "[TÍTULO]",
+    careerAction: "[TEXTO DO LINK]",
+    copyright: "[DIREITOS AUTORAIS]",
+    signature: "[ASSINATURA]",
   },
+
   messages: {
-    schedule: "Olá, gostaria de agendar um atendimento.",
-    contact: "Olá, gostaria de falar com a empresa.",
-    career: "Olá! Gostaria de enviar meu currículo.",
+    schedule: "[MENSAGEM DO WHATSAPP]",
+    service: "[MENSAGEM DO WHATSAPP]",
+    contact: "[MENSAGEM DO WHATSAPP]",
+    feature: "[MENSAGEM DO WHATSAPP]",
+    structure: "[MENSAGEM DO WHATSAPP]",
+    secondaryOffer: "[MENSAGEM DO WHATSAPP]",
+    journey: "[MENSAGEM DO WHATSAPP]",
+    career: "[MENSAGEM DO WHATSAPP]",
   },
 } as const;
 
-export const whatsappUrl = (message: string) =>
-  `https://wa.me/${company.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export const whatsappUrl = (message: string) => {
+  const baseUrl = company.contact.whatsappNumber
+    ? `https://wa.me/${company.contact.whatsappNumber}`
+    : "#";
+
+  return baseUrl === "#" ? baseUrl : `${baseUrl}?text=${encodeURIComponent(message)}`;
+};
