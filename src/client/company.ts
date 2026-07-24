@@ -11,7 +11,7 @@ export const company = {
     whatsappNumber: "5544999945738",
     whatsappDisplay: "(44) 99994-5738",
     instagramHandle: "@vitoriahelen.estetica",
-    instagramUrl: "https://www.instagram.com/vitoriahelen.estetica/",
+    instagramUrl: "https://instagram.com/vitoriahelen.estetica",
   },
   address: {
     building: "Edifício Três Marias",
@@ -170,10 +170,10 @@ export const company = {
     action: "Ver Instagram",
   },
   cta: {
-    title: "Seu momento de cuidar de você pode começar agora.",
+    title: "Sua melhor versão começa com uma conversa.",
     description:
-      "Converse com a Vitória, tire suas dúvidas e descubra qual tratamento combina com os seus objetivos.",
-    action: "Falar com a Vitória",
+      "Agende sua avaliação personalizada e descubra o tratamento ideal para você, com um atendimento acolhedor e focado em resultados naturais.",
+    action: "Agendar pelo WhatsApp",
   },
   messages: {
     default:
@@ -191,3 +191,4 @@ export const whatsappUrl = (message: string = company.messages.default) =>
   `https://wa.me/${company.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.address.mapsQuery)}`;
+export const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.address.mapsQuery)}&output=embed`;

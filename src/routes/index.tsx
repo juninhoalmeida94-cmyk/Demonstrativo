@@ -1,17 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
-  CalendarCheck,
+  Building2,
+  Clock3,
   HeartHandshake,
-  Instagram,
+  MapPin,
   Menu,
+  Phone,
   ShieldCheck,
   Sparkles,
   Target,
   X,
 } from "lucide-react";
-import { company, mapsUrl, whatsappUrl } from "@/client/company";
+import { FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { company, mapEmbedUrl, mapsUrl, whatsappUrl } from "@/client/company";
 import { images } from "@/client/images";
 import { seo } from "@/client/seo";
 import { themeCssVariables } from "@/config/theme";
@@ -48,6 +53,7 @@ function Brand() {
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [tab, setTab] = useState(0);
+  const finalCtaRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) =>
@@ -56,6 +62,29 @@ function Home() {
     );
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!finalCtaRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const context = gsap.context(() => {
+      gsap.from(".final-cta-content > *", {
+        opacity: 0,
+        y: 28,
+        duration: 0.9,
+        stagger: 0.12,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: finalCtaRef.current,
+          start: "top 78%",
+          once: true,
+        },
+      });
+    }, finalCtaRef);
+
+    return () => context.revert();
   }, []);
 
   const treatments = company.treatments.categories[tab];
@@ -87,17 +116,14 @@ function Home() {
 
       <main>
         <section id="inicio" className="hero">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={images.hero.poster}
-            aria-hidden="true"
-          >
-            <source src={images.hero.video} type="video/mp4" />
-          </video>
+          <img
+            className="hero-image"
+            src={images.hero.main}
+            alt="Ambiente demonstrativo de uma clínica de estética moderna e acolhedora"
+            width="1824"
+            height="1023"
+            fetchPriority="high"
+          />
           <div className="hero-overlay" />
           <div className="hero-copy">
             <span className="eyebrow">{company.hero.eyebrow}</span>
@@ -269,7 +295,7 @@ function Home() {
         </section>
 
         <section className="instagram section">
-          <Instagram />
+          <FaInstagram aria-hidden="true" />
           <div>
             <h2>{company.instagram.title}</h2>
             <p>{company.instagram.description}</p>
@@ -284,103 +310,182 @@ function Home() {
           </a>
         </section>
 
-        <section className="cta section">
-          <span className="eyebrow">Estética com propósito</span>
-          <h2>{company.cta.title}</h2>
-          <p>{company.cta.description}</p>
-          <a className="button light" href={whatsappUrl()}>
-            {company.cta.action}
-            <ArrowRight />
-          </a>
+        <section ref={finalCtaRef} className="final-cta section">
+          <div className="final-cta-content">
+            <span className="eyebrow">Estética com propósito</span>
+            <h2>{company.cta.title}</h2>
+            <p>{company.cta.description}</p>
+            <a className="button light" href={whatsappUrl()}>
+              <FaWhatsapp aria-hidden="true" />
+              {company.cta.action}
+            </a>
+          </div>
         </section>
 
         <section id="contato" className="section contact">
-          <div className="reveal">
+          <div className="contact-panel reveal">
             <span className="eyebrow dark">Localização e contato</span>
-            <h2>Agende sua visita.</h2>
+            <h2>{company.shortName}</h2>
+            <div className="contact-details">
+              <div className="contact-detail">
+                <Building2 aria-hidden="true" />
+                <div>
+                  <strong>Endereço</strong>
+                  <address>
+                    {company.address.building}
+                    <br />
+                    {company.address.street} • {company.address.suite}
+                    <br />
+                    {company.address.city} – {company.address.state}
+                  </address>
+                </div>
+              </div>
+              <div className="contact-detail">
+                <Phone aria-hidden="true" />
+                <div>
+                  <strong>WhatsApp</strong>
+                  <a href={whatsappUrl()}>{company.contact.whatsappDisplay}</a>
+                </div>
+              </div>
+              <div className="contact-detail">
+                <Clock3 aria-hidden="true" />
+                <div>
+                  <strong>Horário de atendimento</strong>
+                  {company.hours.map(([day, hour]) => (
+                    <p key={day}>
+                      {day}: <span>{hour}</span>
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="contact-actions">
+              <a
+                className="button primary"
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FaWhatsapp aria-hidden="true" />
+                Agendar pelo WhatsApp
+              </a>
+              <a
+                className="button outline"
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MapPin aria-hidden="true" />
+                Como chegar
+              </a>
+            </div>
+          </div>
+          <div className="map-embed reveal">
+            <iframe
+              title="Localização da Vitória Helen Estética em Maringá"
+              src={mapEmbedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </section>
+
+        <section className="social-proof" aria-label="Diferenciais da clínica">
+          <span className="social-stars" aria-label="Cinco estrelas">
+            ★★★★★
+          </span>
+          <span>Atendimento humanizado</span>
+          <span>Resultados naturais</span>
+          <span>Localização em Maringá</span>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <Brand />
+            <p>
+              Cuidado facial e corporal personalizado, com atenção à sua individualidade e foco em
+              resultados naturais.
+            </p>
+            <div className="footer-socials">
+              <a
+                className="social-icon"
+                href={`https://wa.me/${company.contact.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Falar com Vitória Helen pelo WhatsApp"
+              >
+                <FaWhatsapp aria-hidden="true" />
+              </a>
+              <a
+                className="social-icon"
+                href={company.contact.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Acompanhar Vitória Helen no Instagram"
+              >
+                <FaInstagram aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          <div className="footer-column">
+            <strong>Navegação</strong>
+            {company.navigation.map(([label, href]) => (
+              <a key={href} href={href}>
+                {label}
+              </a>
+            ))}
+          </div>
+          <div className="footer-column">
+            <strong>Contato</strong>
+            <a
+              href={`https://wa.me/${company.contact.whatsappNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {company.contact.whatsappDisplay}
+            </a>
+            <a href={company.contact.instagramUrl} target="_blank" rel="noopener noreferrer">
+              {company.contact.instagramHandle}
+            </a>
             <address>
-              <strong>{company.address.building}</strong>
-              <br />
               {company.address.street}
               <br />
               {company.address.suite}
               <br />
               {company.address.city} – {company.address.state}
             </address>
-            <p>
-              <strong>WhatsApp</strong>
-              <br />
-              {company.contact.whatsappDisplay}
-            </p>
-            {company.hours.map(([day, hour]) => (
-              <p key={day}>
-                <strong>{day}</strong>
-                <br />
-                {hour}
-              </p>
-            ))}
-            <div className="actions">
-              <a className="button primary" href={whatsappUrl()}>
-                Agendar pelo WhatsApp
-              </a>
-              <a className="button outline" href={mapsUrl} target="_blank" rel="noreferrer">
-                Abrir no mapa
-              </a>
-            </div>
           </div>
-          <a
-            className="map-card reveal"
-            href={mapsUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Abrir endereço da clínica no Google Maps"
-          >
-            <span>Maringá</span>
-            <i />
-            <strong>Edifício Três Marias</strong>
-            <small>Av. Getúlio Vargas, 266 • Sala 309</small>
-          </a>
-        </section>
-      </main>
-
-      <footer>
-        <div>
-          <Brand />
-          <p>{company.tagline}</p>
-          <p>
-            {company.positioning}
-            <br />
-            {company.areas}
-            <br />
-            {company.locationLabel}
-          </p>
-        </div>
-        <div>
-          <strong>Navegação</strong>
-          {company.navigation.map(([label, href]) => (
-            <a key={href} href={href}>
-              {label}
+          <div className="footer-column footer-booking">
+            <strong>Agendamento</strong>
+            <p>Converse com a Vitória e agende sua avaliação personalizada.</p>
+            <a
+              className="button footer-button"
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaWhatsapp aria-hidden="true" />
+              Agendar pelo WhatsApp
             </a>
-          ))}
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© 2026 Vitória Helen • Demonstração comercial sujeita à aprovação.</span>
           <a href="/politica-de-privacidade">Política de Privacidade</a>
         </div>
-        <div>
-          <strong>Contato</strong>
-          <a href={company.contact.instagramUrl}>Instagram</a>
-          <a href={whatsappUrl()}>WhatsApp</a>
-          <p>{company.results.disclaimer}</p>
-        </div>
-        <small>
-          © {new Date().getFullYear()} Vitória Helen. Demonstração comercial sujeita à aprovação.
-        </small>
       </footer>
 
       <a
-        className="whatsapp"
-        href={whatsappUrl()}
+        className="whatsapp social-icon"
+        href={`https://wa.me/${company.contact.whatsappNumber}`}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label="Falar com Vitória Helen pelo WhatsApp"
       >
-        <img src={images.icons.whatsapp} alt="" width="26" height="26" />
+        <FaWhatsapp aria-hidden="true" />
       </a>
     </div>
   );
@@ -393,5 +498,13 @@ const CSS = `
 @media(max-width:360px){h1{font-size:44px}.hero-highlights{font-size:9px}.treatment{grid-template-columns:1fr}.treatment-art{height:95px}.section{padding-left:16px;padding-right:16px}}
 .clinic-gallery video{grid-row:span 2;width:100%;height:100%;object-fit:cover;border-radius:var(--radius-sm);background:var(--pink-light)}.clinic-gallery>div{display:flex;flex-direction:column;justify-content:flex-end;padding:20px;border-radius:var(--radius-sm);background:linear-gradient(145deg,var(--pink-light),var(--bg-2))}.clinic-gallery>div strong{font-family:var(--display);font-size:24px}.clinic-gallery>div small{color:var(--muted);margin-top:5px}
 @media(max-width:680px){.clinic-gallery video{grid-row:auto;height:360px}.clinic-gallery>div{min-height:120px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero video{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.025);animation:heroZoom 16s ease-in-out infinite alternate}
+@media(max-width:680px){.hero-image{object-position:62% center}}
+.final-cta{position:relative;overflow:hidden;text-align:center;background:linear-gradient(145deg,var(--pink-deep),var(--wine));color:var(--white);padding-top:145px;padding-bottom:145px}.final-cta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(115deg,transparent 35%,rgba(199,162,124,.12) 100%);pointer-events:none}.final-cta-content{position:relative;z-index:1;max-width:850px;margin:0 auto}.final-cta h2{font-size:clamp(44px,5.5vw,74px);line-height:1.02;margin:22px auto 26px}.final-cta p{max-width:690px;margin:0 auto;color:rgba(255,255,255,.78);font-size:16px;line-height:1.8}.final-cta .button{margin-top:38px;padding-inline:27px}.final-cta .button svg{width:18px;height:18px}
+.contact{align-items:stretch;background:var(--bg);gap:6vw}.contact-panel{padding:18px 0}.contact-panel h2{margin-bottom:38px}.contact-details{border-top:1px solid var(--pink-light)}.contact-detail{display:grid;grid-template-columns:48px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--pink-light);align-items:start}.contact-detail>svg{width:44px;height:44px;padding:12px;border-radius:50%;color:var(--pink-deep);background:var(--bg-2);stroke-width:1.6}.contact-detail strong{display:block;margin-bottom:7px;font-family:var(--body);font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--pink-deep)}.contact-detail address,.contact-detail p,.contact-detail a{font-size:14px;line-height:1.75;color:var(--muted)}.contact-detail p{margin:2px 0}.contact-detail p span{color:var(--muted)}.contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.contact-actions .button svg{width:17px;height:17px}.map-embed{min-height:570px;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(154,63,107,.12);background:var(--bg-2)}.map-embed iframe{display:block;width:100%;height:100%;min-height:570px;border:0;filter:saturate(.76) contrast(.96)}
+.social-proof{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding:25px 7vw;background:var(--bg-2);border-top:1px solid var(--pink-light);border-bottom:1px solid var(--pink-light)}.social-proof span{min-height:25px;display:flex;align-items:center;justify-content:center;padding:0 20px;text-align:center;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}.social-proof span+span{border-left:1px solid rgba(154,63,107,.18)}.social-proof .social-stars{font-family:var(--body);letter-spacing:.28em;color:var(--gold);font-size:13px}
+.site-footer{display:block;padding:82px 7vw 28px;background:var(--text);color:rgba(255,255,255,.68)}.footer-grid{display:grid;grid-template-columns:1.35fr .75fr 1fr 1.1fr;gap:clamp(34px,5vw,78px);padding-bottom:58px}.site-footer .brand{color:var(--white);margin-bottom:25px}.footer-brand>p{max-width:330px;font-size:13px;line-height:1.8}.footer-column>strong{display:block;margin-bottom:22px;color:var(--white);font-family:var(--body);font-size:10px;text-transform:uppercase;letter-spacing:.2em}.footer-column>a:not(.button){display:block;width:max-content;max-width:100%;margin:10px 0;font-size:13px;transition:color .3s var(--ease)}.footer-column>a:not(.button):hover{color:var(--pink-light)}.footer-column address{font-style:normal;margin-top:18px;color:rgba(255,255,255,.56);font-size:12px;line-height:1.75}.footer-booking p{font-size:13px;line-height:1.75}.footer-button{margin-top:10px;background:var(--white);color:var(--wine);padding:13px 17px}.footer-button svg{width:17px;height:17px}.footer-socials{display:flex;gap:10px;margin-top:26px}.social-icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--white);border:1px solid var(--pink);color:var(--pink-deep);box-shadow:0 8px 24px rgba(56,45,49,.12);transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}.social-icon svg{width:20px;height:20px}.social-icon:hover{background:var(--pink);color:var(--white);transform:scale(1.05);box-shadow:0 12px 30px rgba(201,109,152,.28)}.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:26px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;color:rgba(255,255,255,.42)}.footer-bottom a{transition:color .3s var(--ease)}.footer-bottom a:hover{color:var(--pink-light)}.whatsapp.social-icon{position:fixed;z-index:60;right:22px;bottom:22px;width:48px;height:48px;background:var(--white);color:var(--pink-deep);border-color:var(--pink);box-shadow:0 10px 30px rgba(56,45,49,.2)}.whatsapp.social-icon:hover{background:var(--pink);color:var(--white);box-shadow:0 14px 34px rgba(201,109,152,.34)}
+@media(max-width:1000px){.footer-grid{grid-template-columns:1.3fr 1fr}.map-embed,.map-embed iframe{min-height:480px}.social-proof{grid-template-columns:repeat(2,1fr);row-gap:18px}.social-proof span:nth-child(3){border-left:0}}
+@media(max-width:680px){.final-cta{padding-top:96px;padding-bottom:96px}.contact{gap:48px}.contact-panel{padding:0}.contact-actions{flex-direction:column}.contact-actions .button{width:100%}.map-embed,.map-embed iframe{min-height:420px}.social-proof{grid-template-columns:1fr;padding-top:24px;padding-bottom:24px;row-gap:0}.social-proof span{padding:13px 0}.social-proof span+span{border-left:0;border-top:1px solid rgba(154,63,107,.14)}.footer-grid{grid-template-columns:1fr;padding-bottom:42px}.site-footer{padding-top:66px}.footer-bottom{align-items:flex-start;flex-direction:column}.whatsapp.social-icon{right:16px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero video,.hero-image{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 `;

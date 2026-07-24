@@ -1,12 +1,12 @@
 import { r as __toESM } from "../_runtime.mjs";
-import { t as drKennedy } from "./routes-DkNTPLSb.mjs";
-import { n as require_jsx_runtime, r as require_react, t as QueryClientProvider } from "../_libs/react+tanstack__react-query.mjs";
+import { n as require_react, r as require_jsx_runtime, t as QueryClientProvider } from "../_libs/react+tanstack__react-query.mjs";
+import { a as theme, n as images, t as company } from "./theme-Cb-FtYAZ.mjs";
 import { c as HeadContent, d as Outlet, f as lazyRouteComponent, g as useRouter, h as Link, m as createRootRouteWithContext, p as createFileRoute, s as Scripts, u as createRouter } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-1IsMaNnB.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-B9zhhNaV.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-var styles_default = "/assets/styles-Bw_e227t.css";
+var styles_default = "/assets/styles-DrKeCYA4.css";
 function reportLovableError(error, context = {}) {
 	if (typeof window === "undefined") return;
 	window.__lovableEvents?.captureException?.(error, {
@@ -19,6 +19,56 @@ function reportLovableError(error, context = {}) {
 		severity: "error"
 	});
 }
+var seo = {
+	title: "Vitória Helen | Estética Corporal e Facial em Maringá",
+	description: "Tratamentos faciais e corporais personalizados em Maringá–PR, com foco em cuidado, autoestima e resultados naturais. Agende sua avaliação com Vitória Helen.",
+	keywords: [
+		"estética em Maringá",
+		"estética facial em Maringá",
+		"estética corporal em Maringá",
+		"toxina botulínica em Maringá",
+		"preenchimento labial em Maringá",
+		"criolipólise em Maringá",
+		"depilação a laser em Maringá",
+		"limpeza de pele em Maringá",
+		"microagulhamento em Maringá",
+		"Vitória Helen Estética"
+	],
+	canonical: "/",
+	openGraph: {
+		title: "Vitória Helen | Estética Corporal e Facial em Maringá",
+		description: "Cuidado facial e corporal personalizado em Maringá–PR.",
+		image: images.social,
+		type: "website"
+	},
+	schema: {
+		"@context": "https://schema.org",
+		"@type": "HealthAndBeautyBusiness",
+		name: company.name,
+		description: "Estética corporal e facial com atendimento personalizado em Maringá.",
+		image: images.social,
+		telephone: `+${company.contact.whatsappNumber}`,
+		sameAs: [company.contact.instagramUrl],
+		address: {
+			"@type": "PostalAddress",
+			streetAddress: `${company.address.street}, ${company.address.suite}`,
+			addressLocality: company.address.city,
+			addressRegion: company.address.state,
+			addressCountry: company.address.country
+		},
+		openingHoursSpecification: {
+			"@type": "OpeningHoursSpecification",
+			dayOfWeek: [
+				"Monday",
+				"Tuesday",
+				"Wednesday",
+				"Thursday",
+				"Friday"
+			],
+			description: "Somente com hora marcada"
+		}
+	}
+};
 function NotFoundComponent() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "flex min-h-screen items-center justify-center bg-background px-4",
@@ -87,7 +137,7 @@ function ErrorComponent({ error, reset }) {
 		})
 	});
 }
-var Route$1 = createRootRouteWithContext()({
+var Route$2 = createRootRouteWithContext()({
 	head: () => ({
 		meta: [
 			{ charSet: "utf-8" },
@@ -95,42 +145,34 @@ var Route$1 = createRootRouteWithContext()({
 				name: "viewport",
 				content: "width=device-width, initial-scale=1"
 			},
-			{ title: "Dra. Silvana Kennedy | Estética Avançada" },
+			{ title: seo.title },
 			{
 				name: "description",
-				content: "Referência em Otomodelação Earshutt e Harmonização Facial em Paranavaí-PR. Tratamentos personalizados com naturalidade, segurança e sofisticação."
+				content: seo.description
 			},
 			{
 				name: "author",
-				content: "Dra. Silvana Kennedy"
+				content: company.name
 			},
 			{
 				name: "theme-color",
-				content: "#F8F7F4"
+				content: theme.colors.background
 			},
 			{
 				property: "og:title",
-				content: "Dra. Silvana Kennedy | Estética Avançada"
+				content: seo.openGraph.title
 			},
 			{
 				name: "twitter:title",
-				content: "Dra. Silvana Kennedy | Estética Avançada"
+				content: seo.openGraph.title
 			},
 			{
 				property: "og:description",
-				content: "Referência em Otomodelação Earshutt e Harmonização Facial em Paranavaí-PR. Tratamentos personalizados com naturalidade, segurança e sofisticação."
+				content: seo.openGraph.description
 			},
 			{
 				name: "twitter:description",
-				content: "Referência em Otomodelação Earshutt e Harmonização Facial em Paranavaí-PR. Tratamentos personalizados com naturalidade, segurança e sofisticação."
-			},
-			{
-				property: "og:image",
-				content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/9e86af14-033e-49ef-9d20-5107629da367/id-preview-e1825baf--5dc6f0b1-e67c-4218-ba3e-ade00d85f718.lovable.app-1783041028437.png"
-			},
-			{
-				name: "twitter:image",
-				content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/9e86af14-033e-49ef-9d20-5107629da367/id-preview-e1825baf--5dc6f0b1-e67c-4218-ba3e-ade00d85f718.lovable.app-1783041028437.png"
+				content: seo.openGraph.description
 			},
 			{
 				name: "twitter:card",
@@ -173,87 +215,81 @@ var Route$1 = createRootRouteWithContext()({
 });
 function RootShell({ children }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("html", {
-		lang: "en",
+		lang: "pt-BR",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("head", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeadContent, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("body", { children: [children, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Scripts, {})] })]
 	});
 }
 function RootComponent() {
-	const { queryClient } = Route$1.useRouteContext();
+	const { queryClient } = Route$2.useRouteContext();
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(QueryClientProvider, {
 		client: queryClient,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})
 	});
 }
-var $$splitComponentImporter = () => import("./routes-y3cWE72-.mjs");
-var rootRouteChildren = { IndexRoute: createFileRoute("/")({
+var $$splitComponentImporter$1 = () => import("./politica-de-privacidade-_6gOm4J_.mjs");
+var Route$1 = createFileRoute("/politica-de-privacidade")({
+	head: () => ({ meta: [{ title: `Política de Privacidade | ${company.shortName}` }] }),
+	component: lazyRouteComponent($$splitComponentImporter$1, "component")
+});
+var $$splitComponentImporter = () => import("./routes-XsCjSCpY.mjs");
+var Route = createFileRoute("/")({
 	head: () => ({
 		meta: [
-			{ title: "Dra. Silvana Kennedy | Harmonização Facial e Otomodelação Earshutt em Paranavaí-PR" },
+			{ title: seo.title },
 			{
 				name: "description",
-				content: "Referência em Otomodelação Earshutt e Harmonização Facial em Paranavaí-PR. Tratamentos personalizados com naturalidade, segurança e sofisticação. Agende sua avaliação."
+				content: seo.description
 			},
 			{
 				name: "keywords",
-				content: "Harmonização Facial Paranavaí, Botox Paranavaí, Otomodelação Earshutt, Preenchimento Labial Paranavaí, Clínica Estética Paranavaí, Dra Silvana Kennedy, Biomédica Esteta Paranavaí, Ultraformer Paranavaí, Skinbooster Paranavaí"
+				content: seo.keywords.join(", ")
 			},
 			{
 				property: "og:title",
-				content: "Dra. Silvana Kennedy | Harmonização Facial em Paranavaí-PR"
+				content: seo.openGraph.title
 			},
 			{
 				property: "og:description",
-				content: "Referência em Otomodelação Earshutt e Harmonização Facial. Resultados naturais, técnica refinada, atendimento humanizado."
+				content: seo.openGraph.description
 			},
 			{
 				property: "og:type",
-				content: "website"
+				content: seo.openGraph.type
 			},
 			{
 				property: "og:image",
-				content: drKennedy.url
+				content: seo.openGraph.image
 			},
 			{
 				name: "twitter:card",
 				content: "summary_large_image"
-			},
-			{
-				name: "twitter:image",
-				content: drKennedy.url
 			}
 		],
 		links: [{
 			rel: "canonical",
-			href: "/"
+			href: seo.canonical
 		}],
 		scripts: [{
 			type: "application/ld+json",
-			children: JSON.stringify({
-				"@context": "https://schema.org",
-				"@type": "MedicalBusiness",
-				name: "Dra. Silvana Kennedy — Estética Avançada",
-				image: drKennedy.url,
-				telephone: "+55 44 9943-5050",
-				address: {
-					"@type": "PostalAddress",
-					streetAddress: "R. Antônio Felipe, 1620 - Zona 1",
-					addressLocality: "Paranavaí",
-					addressRegion: "PR",
-					postalCode: "87704-030",
-					addressCountry: "BR"
-				},
-				areaServed: "Paranavaí-PR",
-				medicalSpecialty: ["CosmeticProcedure", "Dermatology"]
-			})
+			children: JSON.stringify(seo.schema)
 		}]
 	}),
 	component: lazyRouteComponent($$splitComponentImporter, "component")
-}).update({
-	id: "/",
-	path: "/",
-	getParentRoute: () => Route$1
-}) };
-var routeTree = Route$1._addFileChildren(rootRouteChildren)._addFileTypes();
+});
+var PoliticaDePrivacidadeRoute = Route$1.update({
+	id: "/politica-de-privacidade",
+	path: "/politica-de-privacidade",
+	getParentRoute: () => Route$2
+});
+var rootRouteChildren = {
+	IndexRoute: Route.update({
+		id: "/",
+		path: "/",
+		getParentRoute: () => Route$2
+	}),
+	PoliticaDePrivacidadeRoute
+};
+var routeTree = Route$2._addFileChildren(rootRouteChildren)._addFileTypes();
 var getRouter = () => {
 	return createRouter({
 		routeTree,
