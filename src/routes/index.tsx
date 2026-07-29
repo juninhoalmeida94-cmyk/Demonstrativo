@@ -118,7 +118,7 @@ function Home() {
         <section id="inicio" className="hero">
           <img
             className="hero-image"
-            src={images.hero.main}
+            src={images.hero.genericWellness}
             alt={company.hero.imageAlt}
             width="1824"
             height="1023"
@@ -126,6 +126,7 @@ function Home() {
           />
           <div className="hero-overlay" />
           <div className="hero-copy">
+            <span className="demo-notice">{company.template.demoNotice}</span>
             <span className="eyebrow">{company.hero.eyebrow}</span>
             <h1>{company.hero.title}</h1>
             <p>{company.hero.description}</p>
@@ -147,11 +148,12 @@ function Home() {
         </section>
 
         <section id="sobre" className="section about">
-          <div className="about-visual reveal" role="img" aria-label={company.about.imageAriaLabel}>
-            <div>
-              <span>{company.about.imageLabel}</span>
-              <small>{company.about.imageDescription}</small>
-            </div>
+          <div className="about-visual reveal">
+            <img
+              src={images.about.genericProfessional}
+              alt={company.about.imageAriaLabel}
+              loading="lazy"
+            />
           </div>
           <div className="about-copy reveal">
             <span className="eyebrow dark">{company.about.eyebrow}</span>
@@ -246,16 +248,7 @@ function Home() {
             <p>{company.space.description}</p>
           </div>
           <div className="clinic-gallery reveal">
-            <video
-              muted
-              loop
-              autoPlay
-              playsInline
-              preload="metadata"
-              aria-label={company.space.videoLabel}
-            >
-              <source src={images.hero.video} type="video/mp4" />
-            </video>
+            <img src={images.cta.genericInterior} alt={company.space.videoLabel} loading="lazy" />
             <div>
               <strong>{company.space.items[0][0]}</strong>
               <small>{company.space.items[0][1]}</small>
@@ -303,7 +296,13 @@ function Home() {
           </a>
         </section>
 
-        <section ref={finalCtaRef} className="final-cta section">
+        <section
+          ref={finalCtaRef}
+          className="final-cta section"
+          style={{
+            backgroundImage: `linear-gradient(90deg, rgba(111,48,77,.88), rgba(111,48,77,.48)), url(${images.cta.genericInterior})`,
+          }}
+        >
           <div className="final-cta-content">
             <span className="eyebrow">{company.cta.eyebrow}</span>
             <h2>{company.cta.title}</h2>
@@ -463,7 +462,9 @@ function Home() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>{company.footer.copyright}</span>
+          <span>
+            {company.footer.copyright} • {company.template.demoNotice}
+          </span>
           <a href="/politica-de-privacidade">{company.footer.privacyLabel}</a>
         </div>
       </footer>
@@ -497,4 +498,5 @@ const CSS = `
 @media(max-width:1000px){.footer-grid{grid-template-columns:1.3fr 1fr}.map-embed,.map-embed iframe{min-height:480px}.social-proof{grid-template-columns:repeat(2,1fr);row-gap:18px}.social-proof span:nth-child(3){border-left:0}}
 @media(max-width:680px){.final-cta{padding-top:96px;padding-bottom:96px}.contact{gap:48px}.contact-panel{padding:0}.contact-actions{flex-direction:column}.contact-actions .button{width:100%}.map-embed,.map-embed iframe{min-height:420px}.social-proof{grid-template-columns:1fr;padding-top:24px;padding-bottom:24px;row-gap:0}.social-proof span{padding:13px 0}.social-proof span+span{border-left:0;border-top:1px solid rgba(154,63,107,.14)}.footer-grid{grid-template-columns:1fr;padding-bottom:42px}.site-footer{padding-top:66px}.footer-bottom{align-items:flex-start;flex-direction:column}.whatsapp.social-icon{right:16px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero video,.hero-image{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+.demo-notice{display:block;width:max-content;margin-bottom:18px;padding:7px 11px;border:1px solid rgba(255,255,255,.55);border-radius:99px;background:rgba(56,45,49,.2);font-size:10px;font-weight:700;letter-spacing:.16em}.about-visual{overflow:hidden}.about-visual img{width:100%;height:100%;object-fit:cover;object-position:center}.final-cta{background-size:cover;background-position:center}
 `;

@@ -1,4 +1,7 @@
 export const company = {
+  template: {
+    demoNotice: "[SITE DEMONSTRATIVO]",
+  },
   name: "[NOME DA EMPRESA]",
   shortName: "[NOME DA EMPRESA]",
   professionalName: "[NOME DO PROFISSIONAL]",
