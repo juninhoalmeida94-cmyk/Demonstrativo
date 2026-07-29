@@ -47,6 +47,7 @@ export const Route = createFileRoute("/")({
 
 const icons = [Target, Sparkles, ShieldCheck, HeartHandshake];
 const bodyServiceIcons = [Waves, HandHeart, Ruler, CircleDot, Sparkles, HeartHandshake];
+type LightboxState = { images: string[]; index: number; alt: string };
 
 function Brand() {
   return (
@@ -60,11 +61,17 @@ function Brand() {
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [tab, setTab] = useState(0);
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+  const isLightboxOpen = lightbox !== null;
   const pageRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const finalCtaRef = useRef<HTMLElement>(null);
   const treatmentGridRef = useRef<HTMLDivElement>(null);
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const lightboxCloseRef = useRef<HTMLButtonElement>(null);
+  const lightboxPointerStart = useRef<number | null>(null);
+  const lightboxClosingRef = useRef(false);
 
   useEffect(() => {
     if (!treatmentGridRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
@@ -227,7 +234,7 @@ function Home() {
       });
 
       const interactiveElements = gsap.utils.toArray<HTMLElement>(
-        ".button, .card, .treatment, .result-card, .social-icon",
+        ".button, .card, .treatment, .result-card, .social-icon, .lightbox-trigger",
       );
       removeListeners = interactiveElements.map((element) => {
         const onEnter = () =>
@@ -292,6 +299,78 @@ function Home() {
     }
   }, [menuOpen]);
 
+  const openLightbox = (imageList: readonly string[], index: number, alt: string) => {
+    lightboxClosingRef.current = false;
+    setLightbox({ images: [...imageList], index, alt });
+  };
+
+  const navigateLightbox = (direction: number) => {
+    setLightbox((current) => {
+      if (!current || current.images.length < 2) return current;
+      return {
+        ...current,
+        index: (current.index + direction + current.images.length) % current.images.length,
+      };
+    });
+  };
+
+  const closeLightbox = () => {
+    if (!lightboxRef.current || lightboxClosingRef.current) return;
+    lightboxClosingRef.current = true;
+    const content = lightboxRef.current.querySelector(".lightbox-content");
+    gsap
+      .timeline({ onComplete: () => setLightbox(null) })
+      .to(content, { autoAlpha: 0, scale: 0.96, duration: 0.18, ease: "power2.in" })
+      .to(lightboxRef.current, { autoAlpha: 0, duration: 0.18, ease: "power2.in" }, 0);
+  };
+
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowLeft") navigateLightbox(-1);
+      if (event.key === "ArrowRight") navigateLightbox(1);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+
+    const frame = window.requestAnimationFrame(() => {
+      if (!lightboxRef.current) return;
+      gsap.set(lightboxRef.current.querySelector(".lightbox-content"), { autoAlpha: 1 });
+      gsap
+        .timeline()
+        .fromTo(
+          lightboxRef.current,
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: 0.24, ease: "power2.out" },
+        )
+        .fromTo(
+          lightboxRef.current.querySelector(".lightbox-content"),
+          { autoAlpha: 0, scale: 0.96 },
+          { autoAlpha: 1, scale: 1, duration: 0.3, ease: "power3.out" },
+          0,
+        );
+      lightboxCloseRef.current?.focus();
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isLightboxOpen]);
+
+  useEffect(() => {
+    if (!lightboxRef.current || !lightbox) return;
+    gsap.fromTo(
+      lightboxRef.current.querySelector(".lightbox-image"),
+      { autoAlpha: 0, scale: 0.985 },
+      { autoAlpha: 1, scale: 1, duration: 0.24, ease: "power2.out" },
+    );
+  }, [lightbox?.index]);
+
   const services = company.services.categories[tab];
   return (
     <div ref={pageRef} style={themeCssVariables}>
@@ -325,12 +404,19 @@ function Home() {
       <main>
         <section id="inicio" className="hero">
           <img
-            className="hero-image"
+            className="hero-image lightbox-trigger"
             src={images.hero.genericWellness}
             alt={company.hero.imageAlt}
             width="1824"
             height="1023"
             fetchPriority="high"
+            role="button"
+            tabIndex={0}
+            onClick={() => openLightbox([images.hero.genericWellness], 0, company.hero.imageAlt)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ")
+                openLightbox([images.hero.genericWellness], 0, company.hero.imageAlt);
+            }}
           />
           <div className="hero-overlay" />
           <div className="hero-copy">
@@ -359,8 +445,18 @@ function Home() {
           <div className="about-visual reveal">
             <img
               src={images.about.genericProfessional}
+              className="lightbox-trigger"
               alt={company.about.imageAriaLabel}
               loading="lazy"
+              role="button"
+              tabIndex={0}
+              onClick={() =>
+                openLightbox([images.about.genericProfessional], 0, company.about.imageAriaLabel)
+              }
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ")
+                  openLightbox([images.about.genericProfessional], 0, company.about.imageAriaLabel);
+              }}
             />
           </div>
           <div className="about-copy reveal">
@@ -448,8 +544,26 @@ function Home() {
                 <figure key={image} className="result-card">
                   <img
                     src={image}
+                    className="lightbox-trigger"
                     alt={`${company.gallery.cardLabel} ${index + 1}`}
                     loading="lazy"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() =>
+                      openLightbox(
+                        images.gallery.results,
+                        index,
+                        `${company.gallery.cardLabel} ${index + 1}`,
+                      )
+                    }
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ")
+                        openLightbox(
+                          images.gallery.results,
+                          index,
+                          `${company.gallery.cardLabel} ${index + 1}`,
+                        );
+                    }}
                   />
                   <figcaption>{company.gallery.cardLabel}</figcaption>
                 </figure>
@@ -466,19 +580,58 @@ function Home() {
             <p>{company.space.description}</p>
           </div>
           <div className="clinic-gallery reveal">
-            <img src={images.cta.genericInterior} alt={company.space.videoLabel} loading="lazy" />
-            <div>
-              <strong>{company.space.items[0][0]}</strong>
-              <small>{company.space.items[0][1]}</small>
-            </div>
-            <div>
-              <strong>{company.space.items[1][0]}</strong>
-              <small>{company.space.items[1][1]}</small>
-            </div>
-            <div>
-              <strong>{company.space.items[2][0]}</strong>
-              <small>{company.space.items[2][1]}</small>
-            </div>
+            <img
+              src={images.cta.genericInterior}
+              className="lightbox-trigger"
+              alt={company.space.videoLabel}
+              loading="lazy"
+              role="button"
+              tabIndex={0}
+              onClick={() =>
+                openLightbox(
+                  [images.cta.genericInterior, ...images.space.features],
+                  0,
+                  company.space.videoLabel,
+                )
+              }
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ")
+                  openLightbox(
+                    [images.cta.genericInterior, ...images.space.features],
+                    0,
+                    company.space.videoLabel,
+                  );
+              }}
+            />
+            {company.space.items.map(([title, description], index) => (
+              <div
+                key={title}
+                className="space-feature lightbox-trigger"
+                style={{
+                  backgroundImage: `linear-gradient(90deg, rgba(56,45,49,.7), rgba(56,45,49,.18)), url(${images.space.features[index]})`,
+                }}
+                role="button"
+                tabIndex={0}
+                onClick={() =>
+                  openLightbox(
+                    [images.cta.genericInterior, ...images.space.features],
+                    index + 1,
+                    title,
+                  )
+                }
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ")
+                    openLightbox(
+                      [images.cta.genericInterior, ...images.space.features],
+                      index + 1,
+                      title,
+                    );
+                }}
+              >
+                <strong>{title}</strong>
+                <small>{description}</small>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -701,6 +854,66 @@ function Home() {
       >
         <FaWhatsapp aria-hidden="true" />
       </a>
+
+      {lightbox && (
+        <div
+          ref={lightboxRef}
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.alt}
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) closeLightbox();
+          }}
+          onPointerDown={(event) => {
+            lightboxPointerStart.current = event.clientX;
+          }}
+          onPointerUp={(event) => {
+            const start = lightboxPointerStart.current;
+            lightboxPointerStart.current = null;
+            if (start === null || lightbox.images.length < 2) return;
+            const distance = event.clientX - start;
+            if (Math.abs(distance) > 48) navigateLightbox(distance > 0 ? -1 : 1);
+          }}
+        >
+          <div className="lightbox-content" onMouseDown={(event) => event.stopPropagation()}>
+            <button
+              ref={lightboxCloseRef}
+              type="button"
+              className="lightbox-close"
+              aria-label="Fechar imagem ampliada"
+              onClick={closeLightbox}
+            >
+              <X aria-hidden="true" />
+            </button>
+            <img
+              className="lightbox-image"
+              src={lightbox.images[lightbox.index]}
+              alt={lightbox.alt}
+            />
+            {lightbox.images.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="lightbox-nav lightbox-previous"
+                  aria-label="Imagem anterior"
+                  onClick={() => navigateLightbox(-1)}
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  className="lightbox-nav lightbox-next"
+                  aria-label="Próxima imagem"
+                  onClick={() => navigateLightbox(1)}
+                >
+                  ›
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -726,4 +939,6 @@ const CSS = `
 .demo-disclosure{padding:36px 7vw;background:var(--bg-2);border-top:1px solid var(--pink-light);text-align:center}.demo-disclosure strong{font-size:10px;letter-spacing:.18em;color:var(--pink-deep)}.demo-disclosure p{max-width:820px;margin:12px auto 0;font-size:12px;line-height:1.8;color:var(--muted)}
 .result-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.result-card{margin:0;overflow:hidden;border-radius:var(--radius-sm);background:var(--white);padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.12)}.result-card img{display:block;width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:calc(var(--radius-sm) - 5px)}.result-card figcaption{padding:11px 5px 4px;color:var(--pink-deep);font-size:9px;font-weight:700;letter-spacing:.08em;text-align:center}@media(max-width:1000px){.result-gallery{grid-template-columns:repeat(2,1fr)}}@media(max-width:680px){.result-gallery{grid-template-columns:1fr;max-width:430px;margin-inline:auto}}
 .reveal{opacity:1;transform:none;transition:none}.hero-image{animation:none;will-change:transform}.about-visual,.clinic-gallery,.result-card{will-change:transform,opacity}.button,.card,.treatment,.result-card,.social-icon{will-change:transform}
+.clinic-gallery>.space-feature{position:relative;overflow:hidden;background-size:cover;background-position:center;color:var(--white)}.clinic-gallery>.space-feature strong,.clinic-gallery>.space-feature small{position:relative;z-index:1;color:var(--white)}.clinic-gallery>.space-feature small{color:rgba(255,255,255,.84)}
+.lightbox-trigger{cursor:zoom-in}.lightbox{position:fixed;z-index:100;inset:0;display:grid;place-items:center;padding:clamp(18px,4vw,56px);background:rgba(24,17,20,.78);backdrop-filter:blur(14px);overscroll-behavior:contain}.lightbox-content{position:relative;display:grid;place-items:center;width:min(1100px,100%);height:min(82vh,820px)}.lightbox-image{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:var(--radius-sm);box-shadow:0 24px 80px rgba(0,0,0,.34);user-select:none}.lightbox-close,.lightbox-nav{position:absolute;z-index:1;display:grid;place-items:center;border:1px solid rgba(255,255,255,.42);background:rgba(56,45,49,.6);color:var(--white);cursor:pointer;backdrop-filter:blur(8px);transition:background .25s var(--ease),transform .25s var(--ease)}.lightbox-close:hover,.lightbox-nav:hover{background:var(--pink-deep);transform:scale(1.04)}.lightbox-close{top:-12px;right:-12px;width:44px;height:44px;border-radius:50%}.lightbox-close svg{width:20px;height:20px}.lightbox-nav{top:50%;width:48px;height:48px;border-radius:50%;font-family:var(--display);font-size:42px;line-height:1;transform:translateY(-50%)}.lightbox-nav:hover{transform:translateY(-50%) scale(1.04)}.lightbox-previous{left:clamp(-58px,-4vw,-22px)}.lightbox-next{right:clamp(-58px,-4vw,-22px)}@media(max-width:680px){.lightbox{padding:18px}.lightbox-content{height:min(76vh,680px)}.lightbox-close{top:-10px;right:-4px}.lightbox-nav{top:auto;bottom:-60px;transform:none}.lightbox-nav:hover{transform:scale(1.04)}.lightbox-previous{left:calc(50% - 58px)}.lightbox-next{right:calc(50% - 58px)}}
 `;

@@ -7,6 +7,9 @@ import resultIllustrative3 from "@/assets/gallery/results/result-illustrative-3.
 import resultIllustrative4 from "@/assets/gallery/results/result-illustrative-4.png";
 import professionalGeneric from "@/assets/about/professional-generic.png";
 import interiorGeneric from "@/assets/cta/interior-generic.png";
+import ambienceGeneric from "@/assets/space/ambience-generic.png";
+import technologyGeneric from "@/assets/space/technology-generic.png";
+import careGeneric from "@/assets/space/care-generic.png";
 import whatsappIcon from "@/assets/icons/whatsapp.png";
 import instagramIcon from "@/assets/icons/instagram.png";
 
@@ -26,15 +29,13 @@ export const images = {
     secondary: socialPreview,
   },
   gallery: {
-    results: [
-      resultIllustrative1,
-      resultIllustrative2,
-      resultIllustrative3,
-      resultIllustrative4,
-    ],
+    results: [resultIllustrative1, resultIllustrative2, resultIllustrative3, resultIllustrative4],
   },
   cta: {
     genericInterior: interiorGeneric,
+  },
+  space: {
+    features: [ambienceGeneric, technologyGeneric, careGeneric],
   },
   social: socialPreview,
   icons: {
