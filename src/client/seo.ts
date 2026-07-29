@@ -2,13 +2,13 @@ import { company } from "./company";
 import { images } from "./images";
 
 export const seo = {
-  title: "[TÍTULO SEO]",
-  description: "[DESCRIÇÃO SEO]",
-  keywords: ["[PALAVRA-CHAVE]", "[PALAVRA-CHAVE]", "[PALAVRA-CHAVE]"],
+  title: "Clínica de Estética — Site Demonstrativo",
+  description: "Template demonstrativo para clínica de estética avançada.",
+  keywords: ["clínica de estética", "template demonstrativo", "estética avançada"],
   canonical: "/",
   openGraph: {
-    title: "[TÍTULO SEO]",
-    description: "[DESCRIÇÃO SEO]",
+    title: "Clínica de Estética — Site Demonstrativo",
+    description: "Template demonstrativo para clínica de estética avançada.",
     image: images.social,
     type: "website",
   },
@@ -16,7 +16,7 @@ export const seo = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: company.name,
-    description: "[DESCRIÇÃO SEO]",
+    description: "Template demonstrativo para clínica de estética avançada.",
     image: images.social,
     telephone: company.contact.phone,
     email: company.contact.email,

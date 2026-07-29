@@ -91,6 +91,9 @@ function Home() {
   return (
     <div style={themeCssVariables}>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <div className="demo-banner" role="status">
+        {company.template.demoNotice}
+      </div>
       <header>
         <a href="#inicio" aria-label={company.header.homeLabel}>
           <Brand />
@@ -393,6 +396,11 @@ function Home() {
         </section>
       </main>
 
+      <aside className="demo-disclosure">
+        <strong>{company.template.demoNotice}</strong>
+        <p>{company.template.disclosure}</p>
+      </aside>
+
       <footer className="site-footer">
         <div className="footer-grid">
           <div className="footer-brand">
@@ -499,4 +507,6 @@ const CSS = `
 @media(max-width:680px){.final-cta{padding-top:96px;padding-bottom:96px}.contact{gap:48px}.contact-panel{padding:0}.contact-actions{flex-direction:column}.contact-actions .button{width:100%}.map-embed,.map-embed iframe{min-height:420px}.social-proof{grid-template-columns:1fr;padding-top:24px;padding-bottom:24px;row-gap:0}.social-proof span{padding:13px 0}.social-proof span+span{border-left:0;border-top:1px solid rgba(154,63,107,.14)}.footer-grid{grid-template-columns:1fr;padding-bottom:42px}.site-footer{padding-top:66px}.footer-bottom{align-items:flex-start;flex-direction:column}.whatsapp.social-icon{right:16px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero video,.hero-image{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 .demo-notice{display:block;width:max-content;margin-bottom:18px;padding:7px 11px;border:1px solid rgba(255,255,255,.55);border-radius:99px;background:rgba(56,45,49,.2);font-size:10px;font-weight:700;letter-spacing:.16em}.about-visual{overflow:hidden}.about-visual img{width:100%;height:100%;object-fit:cover;object-position:center}.final-cta{background-size:cover;background-position:center}
+.demo-banner{position:fixed;z-index:70;top:0;left:0;right:0;height:32px;display:grid;place-items:center;background:var(--text);color:var(--white);font-size:9px;font-weight:700;letter-spacing:.18em;text-align:center}header{top:32px}@media(max-width:1000px){nav{inset:114px 0 auto}}@media(max-width:680px){header{top:32px}.demo-banner{font-size:8px;padding-inline:12px}}
+.demo-disclosure{padding:36px 7vw;background:var(--bg-2);border-top:1px solid var(--pink-light);text-align:center}.demo-disclosure strong{font-size:10px;letter-spacing:.18em;color:var(--pink-deep)}.demo-disclosure p{max-width:820px;margin:12px auto 0;font-size:12px;line-height:1.8;color:var(--muted)}
 `;
