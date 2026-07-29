@@ -44,8 +44,8 @@ const icons = [Target, Sparkles, ShieldCheck, HeartHandshake];
 function Brand() {
   return (
     <span className="brand">
-      <strong>VITÓRIA HELEN</strong>
-      <small>ESTÉTICA CORPORAL E FACIAL</small>
+      <strong>{company.brand.primary}</strong>
+      <small>{company.brand.secondary}</small>
     </span>
   );
 }
@@ -87,15 +87,15 @@ function Home() {
     return () => context.revert();
   }, []);
 
-  const treatments = company.treatments.categories[tab];
+  const services = company.services.categories[tab];
   return (
     <div style={themeCssVariables}>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <header>
-        <a href="#inicio" aria-label="Ir ao início">
+        <a href="#inicio" aria-label={company.header.homeLabel}>
           <Brand />
         </a>
-        <nav className={menuOpen ? "open" : ""} aria-label="Navegação principal">
+        <nav className={menuOpen ? "open" : ""} aria-label={company.header.navigationLabel}>
           {company.navigation.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setMenuOpen(false)}>
               {label}
@@ -103,12 +103,12 @@ function Home() {
           ))}
         </nav>
         <a className="header-cta" href={whatsappUrl()}>
-          Agendar avaliação
+          {company.header.action}
         </a>
         <button
           className="menu-button"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+          aria-label={menuOpen ? company.header.closeMenuLabel : company.header.openMenuLabel}
         >
           {menuOpen ? <X /> : <Menu />}
         </button>
@@ -119,7 +119,7 @@ function Home() {
           <img
             className="hero-image"
             src={images.hero.main}
-            alt="Ambiente demonstrativo de uma clínica de estética moderna e acolhedora"
+            alt={company.hero.imageAlt}
             width="1824"
             height="1023"
             fetchPriority="high"
@@ -134,7 +134,7 @@ function Home() {
                 {company.hero.primaryAction}
                 <ArrowRight />
               </a>
-              <a className="button glass" href="#tratamentos">
+              <a className="button glass" href="#servicos">
                 {company.hero.secondaryAction}
               </a>
             </div>
@@ -147,14 +147,10 @@ function Home() {
         </section>
 
         <section id="sobre" className="section about">
-          <div
-            className="about-visual reveal"
-            role="img"
-            aria-label="Espaço reservado para foto oficial da Vitória Helen"
-          >
+          <div className="about-visual reveal" role="img" aria-label={company.about.imageAriaLabel}>
             <div>
-              <span>FOTO OFICIAL</span>
-              <small>Imagem da Vitória a adicionar após autorização</small>
+              <span>{company.about.imageLabel}</span>
+              <small>{company.about.imageDescription}</small>
             </div>
           </div>
           <div className="about-copy reveal">
@@ -164,15 +160,15 @@ function Home() {
               <p key={p}>{p}</p>
             ))}
             <a className="text-link" href={whatsappUrl()}>
-              Agendar uma avaliação <ArrowRight />
+              {company.about.action} <ArrowRight />
             </a>
           </div>
         </section>
 
         <section className="section differentials">
           <div className="section-heading reveal">
-            <span className="eyebrow dark">Por que escolher</span>
-            <h2>Cuidado atento em cada detalhe.</h2>
+            <span className="eyebrow dark">{company.differentialsSection.eyebrow}</span>
+            <h2>{company.differentialsSection.title}</h2>
           </div>
           <div className="cards">
             {company.differentials.map(([title, description], i) => {
@@ -189,14 +185,14 @@ function Home() {
           </div>
         </section>
 
-        <section id="tratamentos" className="section treatments">
+        <section id="servicos" className="section treatments">
           <div className="section-heading centered reveal">
-            <span className="eyebrow dark">{company.treatments.eyebrow}</span>
-            <h2>{company.treatments.title}</h2>
-            <p>{company.treatments.description}</p>
+            <span className="eyebrow dark">{company.services.eyebrow}</span>
+            <h2>{company.services.title}</h2>
+            <p>{company.services.description}</p>
           </div>
           <div className="tabs" role="tablist">
-            {company.treatments.categories.map((cat, i) => (
+            {company.services.categories.map((cat, i) => (
               <button
                 role="tab"
                 aria-selected={tab === i}
@@ -209,7 +205,7 @@ function Home() {
             ))}
           </div>
           <div className="treatment-grid">
-            {treatments.items.map(([name, description], i) => (
+            {services.items.map(([name, description], i) => (
               <article className="treatment reveal" key={name}>
                 <div className={`treatment-art art-${(i % 3) + 1}`} aria-hidden="true">
                   <Sparkles />
@@ -218,8 +214,8 @@ function Home() {
                   <span>{String(i + 1).padStart(2, "0")}</span>
                   <h3>{name}</h3>
                   <p>{description}</p>
-                  <a href={whatsappUrl(company.messages.treatment(name))}>
-                    Quero saber mais <ArrowRight />
+                  <a href={whatsappUrl(company.messages.service(name))}>
+                    {company.services.itemAction} <ArrowRight />
                   </a>
                 </div>
               </article>
@@ -227,30 +223,27 @@ function Home() {
           </div>
         </section>
 
-        {company.features.results && (
-          <section id="resultados" className="section results">
+        {company.features.gallery && (
+          <section id="galeria" className="section results">
             <div className="section-heading reveal">
-              <span className="eyebrow">{company.results.eyebrow}</span>
-              <h2>{company.results.title}</h2>
-              <p>{company.results.description}</p>
+              <span className="eyebrow">{company.gallery.eyebrow}</span>
+              <h2>{company.gallery.title}</h2>
+              <p>{company.gallery.description}</p>
             </div>
             <div className="result-placeholder reveal">
               <Sparkles />
-              <h3>Galeria preparada para resultados autorizados</h3>
-              <p>
-                As imagens de antes e depois serão inseridas aqui somente após autorização da
-                cliente.
-              </p>
+              <h3>{company.gallery.placeholderTitle}</h3>
+              <p>{company.gallery.placeholderDescription}</p>
             </div>
-            <small>{company.results.disclaimer}</small>
+            <small>{company.gallery.disclaimer}</small>
           </section>
         )}
 
-        <section id="clinica" className="section clinic">
+        <section id="espaco" className="section clinic">
           <div className="clinic-copy reveal">
-            <span className="eyebrow dark">{company.clinic.eyebrow}</span>
-            <h2>{company.clinic.title}</h2>
-            <p>{company.clinic.description}</p>
+            <span className="eyebrow dark">{company.space.eyebrow}</span>
+            <h2>{company.space.title}</h2>
+            <p>{company.space.description}</p>
           </div>
           <div className="clinic-gallery reveal">
             <video
@@ -259,21 +252,21 @@ function Home() {
               autoPlay
               playsInline
               preload="metadata"
-              aria-label="Ambiente real da clínica Vitória Helen"
+              aria-label={company.space.videoLabel}
             >
               <source src={images.hero.video} type="video/mp4" />
             </video>
             <div>
-              <strong>Recepção</strong>
-              <small>Ambiente real apresentado no vídeo</small>
+              <strong>{company.space.items[0][0]}</strong>
+              <small>{company.space.items[0][1]}</small>
             </div>
             <div>
-              <strong>Conforto</strong>
-              <small>Detalhes pensados para acolher</small>
+              <strong>{company.space.items[1][0]}</strong>
+              <small>{company.space.items[1][1]}</small>
             </div>
             <div>
-              <strong>Atendimento</strong>
-              <small>Espaço preparado para cuidar de você</small>
+              <strong>{company.space.items[2][0]}</strong>
+              <small>{company.space.items[2][1]}</small>
             </div>
           </div>
         </section>
@@ -312,7 +305,7 @@ function Home() {
 
         <section ref={finalCtaRef} className="final-cta section">
           <div className="final-cta-content">
-            <span className="eyebrow">Estética com propósito</span>
+            <span className="eyebrow">{company.cta.eyebrow}</span>
             <h2>{company.cta.title}</h2>
             <p>{company.cta.description}</p>
             <a className="button light" href={whatsappUrl()}>
@@ -324,13 +317,13 @@ function Home() {
 
         <section id="contato" className="section contact">
           <div className="contact-panel reveal">
-            <span className="eyebrow dark">Localização e contato</span>
+            <span className="eyebrow dark">{company.contactSection.eyebrow}</span>
             <h2>{company.shortName}</h2>
             <div className="contact-details">
               <div className="contact-detail">
                 <Building2 aria-hidden="true" />
                 <div>
-                  <strong>Endereço</strong>
+                  <strong>{company.contactSection.addressLabel}</strong>
                   <address>
                     {company.address.building}
                     <br />
@@ -343,14 +336,14 @@ function Home() {
               <div className="contact-detail">
                 <Phone aria-hidden="true" />
                 <div>
-                  <strong>WhatsApp</strong>
+                  <strong>{company.contactSection.whatsappLabel}</strong>
                   <a href={whatsappUrl()}>{company.contact.whatsappDisplay}</a>
                 </div>
               </div>
               <div className="contact-detail">
                 <Clock3 aria-hidden="true" />
                 <div>
-                  <strong>Horário de atendimento</strong>
+                  <strong>{company.contactSection.hoursLabel}</strong>
                   {company.hours.map(([day, hour]) => (
                     <p key={day}>
                       {day}: <span>{hour}</span>
@@ -367,7 +360,7 @@ function Home() {
                 rel="noopener noreferrer"
               >
                 <FaWhatsapp aria-hidden="true" />
-                Agendar pelo WhatsApp
+                {company.contactSection.primaryAction}
               </a>
               <a
                 className="button outline"
@@ -376,13 +369,13 @@ function Home() {
                 rel="noopener noreferrer"
               >
                 <MapPin aria-hidden="true" />
-                Como chegar
+                {company.contactSection.secondaryAction}
               </a>
             </div>
           </div>
           <div className="map-embed reveal">
             <iframe
-              title="Localização da Vitória Helen Estética em Maringá"
+              title={company.contactSection.mapTitle}
               src={mapEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -391,13 +384,13 @@ function Home() {
           </div>
         </section>
 
-        <section className="social-proof" aria-label="Diferenciais da clínica">
-          <span className="social-stars" aria-label="Cinco estrelas">
+        <section className="social-proof" aria-label={company.socialProof.ariaLabel}>
+          <span className="social-stars" aria-label={company.socialProof.starsLabel}>
             ★★★★★
           </span>
-          <span>Atendimento humanizado</span>
-          <span>Resultados naturais</span>
-          <span>Localização em Maringá</span>
+          {company.socialProof.items.map((item, index) => (
+            <span key={`${item}-${index}`}>{item}</span>
+          ))}
         </section>
       </main>
 
@@ -405,17 +398,14 @@ function Home() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Brand />
-            <p>
-              Cuidado facial e corporal personalizado, com atenção à sua individualidade e foco em
-              resultados naturais.
-            </p>
+            <p>{company.footer.description}</p>
             <div className="footer-socials">
               <a
                 className="social-icon"
                 href={`https://wa.me/${company.contact.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Falar com Vitória Helen pelo WhatsApp"
+                aria-label={company.footer.whatsappAriaLabel}
               >
                 <FaWhatsapp aria-hidden="true" />
               </a>
@@ -424,14 +414,14 @@ function Home() {
                 href={company.contact.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Acompanhar Vitória Helen no Instagram"
+                aria-label={company.footer.instagramAriaLabel}
               >
                 <FaInstagram aria-hidden="true" />
               </a>
             </div>
           </div>
           <div className="footer-column">
-            <strong>Navegação</strong>
+            <strong>{company.footer.navigationTitle}</strong>
             {company.navigation.map(([label, href]) => (
               <a key={href} href={href}>
                 {label}
@@ -439,7 +429,7 @@ function Home() {
             ))}
           </div>
           <div className="footer-column">
-            <strong>Contato</strong>
+            <strong>{company.footer.contactTitle}</strong>
             <a
               href={`https://wa.me/${company.contact.whatsappNumber}`}
               target="_blank"
@@ -459,8 +449,8 @@ function Home() {
             </address>
           </div>
           <div className="footer-column footer-booking">
-            <strong>Agendamento</strong>
-            <p>Converse com a Vitória e agende sua avaliação personalizada.</p>
+            <strong>{company.footer.ctaTitle}</strong>
+            <p>{company.footer.ctaDescription}</p>
             <a
               className="button footer-button"
               href={whatsappUrl()}
@@ -468,13 +458,13 @@ function Home() {
               rel="noopener noreferrer"
             >
               <FaWhatsapp aria-hidden="true" />
-              Agendar pelo WhatsApp
+              {company.footer.ctaAction}
             </a>
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 Vitória Helen • Demonstração comercial sujeita à aprovação.</span>
-          <a href="/politica-de-privacidade">Política de Privacidade</a>
+          <span>{company.footer.copyright}</span>
+          <a href="/politica-de-privacidade">{company.footer.privacyLabel}</a>
         </div>
       </footer>
 
@@ -483,7 +473,7 @@ function Home() {
         href={`https://wa.me/${company.contact.whatsappNumber}`}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Falar com Vitória Helen pelo WhatsApp"
+        aria-label={company.footer.whatsappAriaLabel}
       >
         <FaWhatsapp aria-hidden="true" />
       </a>

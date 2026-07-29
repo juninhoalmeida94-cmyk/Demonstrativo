@@ -1,23 +1,27 @@
+import heroMain from "@/assets/hero/hero-main.png";
+import socialPreview from "@/assets/gallery/social-preview.png";
+import showcaseVideo from "@/assets/videos/showcase.mp4";
 import whatsappIcon from "@/assets/icons/whatsapp.png";
 import instagramIcon from "@/assets/icons/instagram.png";
 
-// Toda mídia demonstrativa pode ser substituída aqui sem alterar componentes.
+// Substitua qualquer mídia do template somente neste arquivo.
 export const images = {
   hero: {
-    main: "/images/hero-clinica-generica.png",
-    video: "/videos/clinica-vitoria-helen.mp4",
-    poster: "/images/og-vitoria-helen.png",
+    main: heroMain,
+    video: showcaseVideo,
+    poster: socialPreview,
   },
   about: {
-    // Substituir por foto oficial e autorizada da Vitória.
-    professional: "/images/profissional-placeholder.jpg",
+    professional: socialPreview,
   },
-  treatments: {
-    facial: "/images/tratamento-facial.jpg",
-    corporal: "/images/tratamento-corporal.jpg",
+  services: {
+    primary: socialPreview,
+    secondary: socialPreview,
   },
-  clinic: [],
-  results: [] as string[], // Inserir apenas antes/depois reais e autorizados.
-  social: "/images/og-vitoria-helen.png",
-  icons: { whatsapp: whatsappIcon, instagram: instagramIcon },
+  gallery: [] as string[],
+  social: socialPreview,
+  icons: {
+    whatsapp: whatsappIcon,
+    instagram: instagramIcon,
+  },
 } as const;

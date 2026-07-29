@@ -21,7 +21,7 @@ export function Testimonials({ children }: PropsWithChildren) {
 }
 
 export function FAQ({ children }: PropsWithChildren) {
-  return <section id="conteudos">{children}</section>;
+  return <section id="faq">{children}</section>;
 }
 
 export function CTA({ children }: PropsWithChildren) {
