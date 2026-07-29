@@ -122,6 +122,7 @@ export const company = {
     placeholderTitle: "GALERIA ILUSTRATIVA",
     placeholderDescription:
       "Espaço preparado para inserir imagens autorizadas e personalizadas para a versão final.",
+    cardLabel: "ANTES E DEPOIS • ILUSTRATIVO",
     disclaimer: "Imagens demonstrativas. Resultados podem variar de acordo com cada pessoa.",
   },
   space: {

@@ -1,6 +1,10 @@
 import heroMain from "@/assets/hero/hero-main.png";
 import heroGenericWellness from "@/assets/hero/hero-generic-wellness.png";
 import socialPreview from "@/assets/gallery/social-preview.png";
+import resultIllustrative1 from "@/assets/gallery/results/result-illustrative-1.png";
+import resultIllustrative2 from "@/assets/gallery/results/result-illustrative-2.png";
+import resultIllustrative3 from "@/assets/gallery/results/result-illustrative-3.png";
+import resultIllustrative4 from "@/assets/gallery/results/result-illustrative-4.png";
 import professionalGeneric from "@/assets/about/professional-generic.png";
 import interiorGeneric from "@/assets/cta/interior-generic.png";
 import whatsappIcon from "@/assets/icons/whatsapp.png";
@@ -21,7 +25,14 @@ export const images = {
     primary: socialPreview,
     secondary: socialPreview,
   },
-  gallery: [] as string[],
+  gallery: {
+    results: [
+      resultIllustrative1,
+      resultIllustrative2,
+      resultIllustrative3,
+      resultIllustrative4,
+    ],
+  },
   cta: {
     genericInterior: interiorGeneric,
   },

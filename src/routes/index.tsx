@@ -235,10 +235,13 @@ function Home() {
               <h2>{company.gallery.title}</h2>
               <p>{company.gallery.description}</p>
             </div>
-            <div className="result-placeholder reveal">
-              <Sparkles />
-              <h3>{company.gallery.placeholderTitle}</h3>
-              <p>{company.gallery.placeholderDescription}</p>
+            <div className="result-gallery reveal">
+              {images.gallery.results.map((image, index) => (
+                <figure key={image} className="result-card">
+                  <img src={image} alt={`${company.gallery.cardLabel} ${index + 1}`} loading="lazy" />
+                  <figcaption>{company.gallery.cardLabel}</figcaption>
+                </figure>
+              ))}
             </div>
             <small>{company.gallery.disclaimer}</small>
           </section>
@@ -509,4 +512,5 @@ const CSS = `
 .demo-notice{display:block;width:max-content;margin-bottom:18px;padding:7px 11px;border:1px solid rgba(255,255,255,.55);border-radius:99px;background:rgba(56,45,49,.2);font-size:10px;font-weight:700;letter-spacing:.16em}.about-visual{overflow:hidden}.about-visual img{width:100%;height:100%;object-fit:cover;object-position:center}.final-cta{background-size:cover;background-position:center}
 .demo-banner{position:fixed;z-index:70;top:0;left:0;right:0;height:32px;display:grid;place-items:center;background:var(--text);color:var(--white);font-size:9px;font-weight:700;letter-spacing:.18em;text-align:center}header{top:32px}@media(max-width:1000px){nav{inset:114px 0 auto}}@media(max-width:680px){header{top:32px}.demo-banner{font-size:8px;padding-inline:12px}}
 .demo-disclosure{padding:36px 7vw;background:var(--bg-2);border-top:1px solid var(--pink-light);text-align:center}.demo-disclosure strong{font-size:10px;letter-spacing:.18em;color:var(--pink-deep)}.demo-disclosure p{max-width:820px;margin:12px auto 0;font-size:12px;line-height:1.8;color:var(--muted)}
+.result-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.result-card{margin:0;overflow:hidden;border-radius:var(--radius-sm);background:var(--white);padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.12)}.result-card img{display:block;width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:calc(var(--radius-sm) - 5px)}.result-card figcaption{padding:11px 5px 4px;color:var(--pink-deep);font-size:9px;font-weight:700;letter-spacing:.08em;text-align:center}@media(max-width:1000px){.result-gallery{grid-template-columns:repeat(2,1fr)}}@media(max-width:680px){.result-gallery{grid-template-columns:1fr;max-width:430px;margin-inline:auto}}
 `;
