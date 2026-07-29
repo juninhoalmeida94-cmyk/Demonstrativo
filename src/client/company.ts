@@ -54,16 +54,11 @@ export const company = {
   hero: {
     eyebrow: "ESTÉTICA AVANÇADA",
     title: "Realce sua beleza com naturalidade e segurança",
-    description:
-      "Tratamentos personalizados com tecnologia de ponta para elevar sua autoestima.",
+    description: "Tratamentos personalizados com tecnologia de ponta para elevar sua autoestima.",
     primaryAction: "AGENDAR AVALIAÇÃO",
     secondaryAction: "VER PROCEDIMENTOS",
     imageAlt: "Mulher em ambiente de bem-estar demonstrativo",
-    highlights: [
-      "ATENDIMENTO HUMANIZADO",
-      "RESULTADOS NATURAIS",
-      "TECNOLOGIA AVANÇADA",
-    ],
+    highlights: ["ATENDIMENTO HUMANIZADO", "RESULTADOS NATURAIS", "TECNOLOGIA AVANÇADA"],
   },
   about: {
     eyebrow: "SOBRE",
@@ -106,10 +101,30 @@ export const company = {
       {
         label: "TRATAMENTOS CORPORAIS",
         items: [
-          ["DRENAGEM", "Cuidado corporal personalizado."],
-          ["MASSAGEM", "Momento de bem-estar e relaxamento."],
-          ["PROTOCOLO CORPORAL", "Plano criado para suas necessidades."],
-          ["TECNOLOGIA", "Recursos modernos para seus objetivos."],
+          [
+            "Drenagem Linfática",
+            "Técnica corporal voltada ao bem-estar, relaxamento e cuidado com o corpo.",
+          ],
+          [
+            "Massagem Modeladora",
+            "Massagem com movimentos intensos para valorizar os contornos corporais.",
+          ],
+          [
+            "Redução de Medidas",
+            "Protocolos personalizados para cuidados corporais e definição do contorno.",
+          ],
+          [
+            "Tratamento para Celulite",
+            "Cuidados estéticos desenvolvidos para melhorar a aparência e textura da pele.",
+          ],
+          [
+            "Tratamento para Flacidez",
+            "Protocolos estéticos voltados à firmeza e aparência da pele.",
+          ],
+          [
+            "Cuidados Pós-Procedimento",
+            "Atendimento personalizado para auxiliar nos cuidados e conforto corporal.",
+          ],
         ],
       },
     ],
@@ -172,7 +187,8 @@ export const company = {
     items: ["ATENDIMENTO HUMANIZADO", "TECNOLOGIA DE PONTA", "AMBIENTE ACOLHEDOR"],
   },
   footer: {
-    description: "Espaço para uma frase sobre a clínica, sua missão e compromisso com a beleza e autoestima.",
+    description:
+      "Espaço para uma frase sobre a clínica, sua missão e compromisso com a beleza e autoestima.",
     navigationTitle: "NAVEGAÇÃO",
     contactTitle: "CONTATO",
     ctaTitle: "AGENDAMENTO",
@@ -186,9 +202,11 @@ export const company = {
   privacy: {
     pageTitle: "POLÍTICA DE PRIVACIDADE",
     backAction: "VOLTAR AO SITE",
-    introduction: "Esta é uma página demonstrativa e deverá ser revisada antes da publicação oficial.",
+    introduction:
+      "Esta é uma página demonstrativa e deverá ser revisada antes da publicação oficial.",
     contactTitle: "CONTATO",
-    contactDescription: "O tratamento de dados será definido conforme as ferramentas e integrações da versão final.",
+    contactDescription:
+      "O tratamento de dados será definido conforme as ferramentas e integrações da versão final.",
     updatesTitle: "ATUALIZAÇÕES",
     updatesDescription: "Esta política será personalizada para a empresa contratante.",
   },

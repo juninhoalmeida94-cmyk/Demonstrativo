@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   Building2,
+  CircleDot,
   Clock3,
+  HandHeart,
   HeartHandshake,
   MapPin,
   Menu,
@@ -11,6 +13,8 @@ import {
   ShieldCheck,
   Sparkles,
   Target,
+  Ruler,
+  Waves,
   X,
 } from "lucide-react";
 import { FaInstagram, FaWhatsapp } from "react-icons/fa";
@@ -20,6 +24,8 @@ import { company, mapEmbedUrl, mapsUrl, whatsappUrl } from "@/client/company";
 import { images } from "@/client/images";
 import { seo } from "@/client/seo";
 import { themeCssVariables } from "@/config/theme";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -40,6 +46,7 @@ export const Route = createFileRoute("/")({
 });
 
 const icons = [Target, Sparkles, ShieldCheck, HeartHandshake];
+const bodyServiceIcons = [Waves, HandHeart, Ruler, CircleDot, Sparkles, HeartHandshake];
 
 function Brand() {
   return (
@@ -53,52 +60,250 @@ function Brand() {
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [tab, setTab] = useState(0);
+  const pageRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const finalCtaRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("in")),
-      { threshold: 0.12 },
-    );
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  const treatmentGridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!finalCtaRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    if (!treatmentGridRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
       return;
 
-    gsap.registerPlugin(ScrollTrigger);
     const context = gsap.context(() => {
-      gsap.from(".final-cta-content > *", {
-        opacity: 0,
-        y: 28,
-        duration: 0.9,
-        stagger: 0.12,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: finalCtaRef.current,
-          start: "top 78%",
-          once: true,
-        },
-      });
-    }, finalCtaRef);
+      gsap.fromTo(
+        ".treatment",
+        { autoAlpha: 0, y: 20 },
+        { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.07, ease: "power2.out" },
+      );
+    }, treatmentGridRef);
 
     return () => context.revert();
+  }, [tab]);
+
+  useEffect(() => {
+    if (!pageRef.current) return;
+
+    let media: gsap.MatchMedia | undefined;
+    let removeListeners: Array<() => void> = [];
+    const context = gsap.context(() => {
+      media = gsap.matchMedia();
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reducedMotion) return;
+
+      const reveal = (targets: string, trigger: string, options: gsap.TweenVars = {}) =>
+        gsap.from(targets, {
+          autoAlpha: 0,
+          y: 34,
+          duration: 0.9,
+          ease: "power3.out",
+          stagger: 0.1,
+          ...options,
+          scrollTrigger: { trigger, start: "top 80%", once: true },
+        });
+
+      const heroTimeline = gsap.timeline({ defaults: { ease: "power3.out" } });
+      heroTimeline
+        .fromTo(
+          ".hero-image",
+          { autoAlpha: 0, scale: 1.1 },
+          { autoAlpha: 1, scale: 1, duration: 1.35 },
+        )
+        .from("header", { autoAlpha: 0, y: -16, duration: 0.55 }, 0.12)
+        .from(
+          ".hero-copy .demo-notice, .hero-copy .eyebrow",
+          { autoAlpha: 0, y: 16, duration: 0.5, stagger: 0.08 },
+          0.42,
+        )
+        .from(
+          ".hero-copy h1",
+          { autoAlpha: 0, y: 64, clipPath: "inset(0 0 100% 0)", duration: 0.9 },
+          0.55,
+        )
+        .from(".hero-copy > p", { autoAlpha: 0, y: 22, duration: 0.58 }, 1.02)
+        .from(".hero-copy .actions > *", { autoAlpha: 0, y: 16, duration: 0.42, stagger: 0.1 }, 1.2)
+        .from(
+          ".hero-highlights span",
+          { autoAlpha: 0, y: 12, duration: 0.35, stagger: 0.08 },
+          1.38,
+        );
+
+      gsap.to(".hero-image", {
+        yPercent: 6,
+        ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.6 },
+      });
+
+      reveal(".about-copy", ".about", { x: 28, y: 0 });
+      gsap.from(".about-visual", {
+        autoAlpha: 0,
+        clipPath: "inset(0 0 100% 0)",
+        duration: 1.1,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".about", start: "top 78%", once: true },
+      });
+      gsap.from(".about-visual img", {
+        scale: 1.12,
+        duration: 1.3,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".about", start: "top 78%", once: true },
+      });
+
+      reveal(".differentials .section-heading", ".differentials");
+      reveal(".differentials .card", ".cards", {
+        y: 28,
+        scale: 0.985,
+        duration: 0.72,
+        stagger: 0.09,
+      });
+      reveal(".treatments .section-heading, .tabs", ".treatments", {
+        y: 24,
+        duration: 0.72,
+        stagger: 0.08,
+      });
+      reveal(".results .section-heading", ".results");
+      reveal(".result-card", ".result-gallery", {
+        y: 24,
+        scale: 0.98,
+        duration: 0.72,
+        stagger: 0.08,
+      });
+      reveal(".clinic-copy", ".clinic", { x: -28, y: 0 });
+      reveal(".clinic-gallery", ".clinic", { x: 28, y: 0 });
+      reveal(".journey .section-heading", ".journey");
+      reveal(".journey article", ".journey-grid", { y: 28, duration: 0.72, stagger: 0.08 });
+      reveal(".instagram > *", ".instagram", { y: 22, duration: 0.65, stagger: 0.1 });
+      reveal(".contact-panel", ".contact", { x: -24, y: 0 });
+      reveal(".map-embed", ".contact", { x: 24, y: 0 });
+      reveal(".social-proof span", ".social-proof", { y: 14, duration: 0.5, stagger: 0.06 });
+      reveal(".demo-disclosure > *", ".demo-disclosure", { y: 18, duration: 0.6, stagger: 0.08 });
+
+      if (finalCtaRef.current) {
+        gsap.from(".final-cta-content > *", {
+          autoAlpha: 0,
+          y: 28,
+          duration: 0.9,
+          stagger: 0.12,
+          ease: "power3.out",
+          scrollTrigger: { trigger: finalCtaRef.current, start: "top 78%", once: true },
+        });
+      }
+
+      gsap.from(".site-footer", {
+        autoAlpha: 0,
+        y: 26,
+        duration: 0.75,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".site-footer", start: "top 88%", once: true },
+      });
+      gsap.from(".footer-grid > *", {
+        autoAlpha: 0,
+        y: 18,
+        duration: 0.55,
+        stagger: 0.08,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".site-footer", start: "top 84%", once: true },
+      });
+
+      if (headerRef.current) {
+        ScrollTrigger.create({
+          start: 80,
+          onEnter: () =>
+            gsap.to(headerRef.current, {
+              boxShadow: "0 10px 30px rgba(56,45,49,.1)",
+              duration: 0.3,
+            }),
+          onLeaveBack: () =>
+            gsap.to(headerRef.current, { boxShadow: "0 0 0 rgba(56,45,49,0)", duration: 0.3 }),
+        });
+      }
+
+      media.add("(min-width: 1001px)", () => {
+        gsap.to(".clinic-gallery img", {
+          yPercent: 5,
+          ease: "none",
+          scrollTrigger: { trigger: ".clinic", start: "top bottom", end: "bottom top", scrub: 0.7 },
+        });
+      });
+
+      const interactiveElements = gsap.utils.toArray<HTMLElement>(
+        ".button, .card, .treatment, .result-card, .social-icon",
+      );
+      removeListeners = interactiveElements.map((element) => {
+        const onEnter = () =>
+          gsap.to(element, { y: -5, scale: 1.01, duration: 0.28, ease: "power2.out" });
+        const onLeave = () =>
+          gsap.to(element, { y: 0, scale: 1, duration: 0.32, ease: "power2.out" });
+        const onDown = () => gsap.to(element, { scale: 0.98, duration: 0.14, ease: "power2.out" });
+        const onUp = () => gsap.to(element, { scale: 1.01, duration: 0.18, ease: "power2.out" });
+        element.addEventListener("mouseenter", onEnter);
+        element.addEventListener("mouseleave", onLeave);
+        element.addEventListener("mousedown", onDown);
+        element.addEventListener("mouseup", onUp);
+        return () => {
+          element.removeEventListener("mouseenter", onEnter);
+          element.removeEventListener("mouseleave", onLeave);
+          element.removeEventListener("mousedown", onDown);
+          element.removeEventListener("mouseup", onUp);
+        };
+      });
+    }, pageRef);
+
+    return () => {
+      removeListeners.forEach((remove) => remove());
+      media?.revert();
+      context.revert();
+    };
   }, []);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav || !window.matchMedia("(max-width: 1000px)").matches) return;
+
+    const links = nav.querySelectorAll("a");
+    if (menuOpen) {
+      const timeline = gsap.timeline();
+      timeline
+        .set(nav, { display: "flex" })
+        .fromTo(
+          nav,
+          { autoAlpha: 0, y: -12 },
+          { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" },
+        )
+        .fromTo(
+          links,
+          { autoAlpha: 0, x: -12 },
+          { autoAlpha: 1, x: 0, duration: 0.28, stagger: 0.06, ease: "power2.out" },
+          "<0.08",
+        );
+      return () => {
+        timeline.kill();
+      };
+    }
+
+    if (gsap.getProperty(nav, "display") !== "none") {
+      const timeline = gsap.timeline({ onComplete: () => gsap.set(nav, { display: "none" }) });
+      timeline
+        .to(links, { autoAlpha: 0, x: -8, duration: 0.15, stagger: 0.03, ease: "power2.in" })
+        .to(nav, { autoAlpha: 0, y: -8, duration: 0.2, ease: "power2.in" }, "<");
+      return () => {
+        timeline.kill();
+      };
+    }
+  }, [menuOpen]);
 
   const services = company.services.categories[tab];
   return (
-    <div style={themeCssVariables}>
+    <div ref={pageRef} style={themeCssVariables}>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="demo-banner" role="status">
         {company.template.demoNotice}
       </div>
-      <header>
+      <header ref={headerRef}>
         <a href="#inicio" aria-label={company.header.homeLabel}>
           <Brand />
         </a>
-        <nav className={menuOpen ? "open" : ""} aria-label={company.header.navigationLabel}>
+        <nav ref={navRef} aria-label={company.header.navigationLabel}>
           {company.navigation.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setMenuOpen(false)}>
               {label}
@@ -209,11 +414,14 @@ function Home() {
               </button>
             ))}
           </div>
-          <div className="treatment-grid">
+          <div className="treatment-grid" ref={treatmentGridRef}>
             {services.items.map(([name, description], i) => (
-              <article className="treatment reveal" key={name}>
+              <article className="treatment reveal" key={`${tab}-${name}`}>
                 <div className={`treatment-art art-${(i % 3) + 1}`} aria-hidden="true">
-                  <Sparkles />
+                  {(() => {
+                    const ServiceIcon = tab === 1 ? bodyServiceIcons[i] : Sparkles;
+                    return <ServiceIcon />;
+                  })()}
                 </div>
                 <div>
                   <span>{String(i + 1).padStart(2, "0")}</span>
@@ -238,7 +446,11 @@ function Home() {
             <div className="result-gallery reveal">
               {images.gallery.results.map((image, index) => (
                 <figure key={image} className="result-card">
-                  <img src={image} alt={`${company.gallery.cardLabel} ${index + 1}`} loading="lazy" />
+                  <img
+                    src={image}
+                    alt={`${company.gallery.cardLabel} ${index + 1}`}
+                    loading="lazy"
+                  />
                   <figcaption>{company.gallery.cardLabel}</figcaption>
                 </figure>
               ))}
@@ -513,4 +725,5 @@ const CSS = `
 .demo-banner{position:fixed;z-index:70;top:0;left:0;right:0;height:32px;display:grid;place-items:center;background:var(--text);color:var(--white);font-size:9px;font-weight:700;letter-spacing:.18em;text-align:center}header{top:32px}@media(max-width:1000px){nav{inset:114px 0 auto}}@media(max-width:680px){header{top:32px}.demo-banner{font-size:8px;padding-inline:12px}}
 .demo-disclosure{padding:36px 7vw;background:var(--bg-2);border-top:1px solid var(--pink-light);text-align:center}.demo-disclosure strong{font-size:10px;letter-spacing:.18em;color:var(--pink-deep)}.demo-disclosure p{max-width:820px;margin:12px auto 0;font-size:12px;line-height:1.8;color:var(--muted)}
 .result-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.result-card{margin:0;overflow:hidden;border-radius:var(--radius-sm);background:var(--white);padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.12)}.result-card img{display:block;width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:calc(var(--radius-sm) - 5px)}.result-card figcaption{padding:11px 5px 4px;color:var(--pink-deep);font-size:9px;font-weight:700;letter-spacing:.08em;text-align:center}@media(max-width:1000px){.result-gallery{grid-template-columns:repeat(2,1fr)}}@media(max-width:680px){.result-gallery{grid-template-columns:1fr;max-width:430px;margin-inline:auto}}
+.reveal{opacity:1;transform:none;transition:none}.hero-image{animation:none;will-change:transform}.about-visual,.clinic-gallery,.result-card{will-change:transform,opacity}.button,.card,.treatment,.result-card,.social-icon{will-change:transform}
 `;
