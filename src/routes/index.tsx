@@ -36,7 +36,6 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: seo.openGraph.title },
       { property: "og:description", content: seo.openGraph.description },
       { property: "og:type", content: seo.openGraph.type },
-      { property: "og:image", content: seo.openGraph.image },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: seo.canonical }],

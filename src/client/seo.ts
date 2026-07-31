@@ -9,7 +9,6 @@ export const seo = {
   openGraph: {
     title: "Clínica de Estética — Site Demonstrativo",
     description: "Template demonstrativo para clínica de estética avançada.",
-    image: images.social,
     type: "website",
   },
   schema: {
